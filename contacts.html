@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> → Контакты</div>
+
+<section style="padding-top:8px">
+  <span class="secnum">Контакты</span>
+  <h1>Три площадки</h1>
+  <p class="lead">В брифе отмечено: удобно иметь прямую ссылку на каждый офис, чтобы отправлять
+    заказчику адрес нужной площадки без переключения вкладок. Поэтому у каждого офиса
+    собственный якорный адрес.</p>
+
+  <div class="grid g3" style="margin-top:24px">
+    <div style="border:1px solid var(--line);padding:20px" id="moscow">
+      <span class="secnum">Офис</span>
+      <h3>Москва</h3>
+      <p>105203, Москва, ул. 15-я Парковая, д. 10</p>
+      <div class="kv"><span class="k">Телефон</span><span class="v">+7 (495) 465-50-47</span></div>
+      <div class="kv"><span class="k">Факс</span><span class="v">+7 (495) 465-50-49</span></div>
+      <div class="kv"><span class="k">E-mail</span><span class="v">info@osatec.ru</span></div>
+      <p class="muted" style="margin-top:12px">Ссылка на офис: <b>/contacts#moscow</b></p>
+    </div>
+    <div style="border:1px solid var(--line);padding:20px" id="production">
+      <span class="secnum">Производство</span>
+      <h3>Черноголовка</h3>
+      <p>142432, Московская обл., г. Черноголовка, ул. Береговая, д. 24, пом. 20–21</p>
+      <div class="kv"><span class="k">Режим работы</span><span class="v">уточняется</span></div>
+      <p class="muted" style="margin-top:12px">Ссылка на офис: <b>/contacts#production</b></p>
+    </div>
+    <div style="border:1px solid var(--line);padding:20px" id="accounting">
+      <span class="secnum">Бухгалтерия</span>
+      <h3>Черноголовка</h3>
+      <p>Адрес и режим работы — как на текущем сайте</p>
+      <p class="muted" style="margin-top:12px">Ссылка на офис: <b>/contacts#accounting</b></p>
+    </div>
+  </div>
+
+  <div style="margin-top:22px"><div id="PHMAP"></div></div>
+
+  <div style="border:1px solid var(--line);padding:20px;margin-top:22px">
+    <h3>Реквизиты</h3>
+    <div class="kv"><span class="k">Полное наименование</span>
+      <span class="v">ООО «ОСАТЕК»</span></div>
+    <div class="kv"><span class="k">ИНН / КПП</span><span class="v">5031024868 / 503101001</span></div>
+    <div class="kv"><span class="k">ОГРН</span><span class="v">1025003914858</span></div>
+    <p class="muted" style="margin-top:12px">Кнопка «Скачать карточку предприятия» —
+      для отдела снабжения заказчика.</p>
+  </div>
+</section>
+</div>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>chrome('contacts.html');
+document.querySelector("#PHMAP").innerHTML = ph('Карта с тремя метками: Москва и две площадки в Черноголовке', 260);</script>
+</body>
+</html>

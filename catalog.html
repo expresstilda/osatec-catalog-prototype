@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог продукции — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> → Каталог продукции</div>
+
+  <div class="shead" style="margin-bottom:18px">
+    <div>
+      <h1 style="font-size:31px;margin-bottom:8px">Каталог продукции</h1>
+      <p class="lead" style="font-size:15.5px;margin:0">
+        Подбор по техническим параметрам: стандарт, форм-фактор, интерфейсы, температурный
+        диапазон. Найдено <b id="count">—</b> изделий.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input id="q" placeholder="Артикул или параметр: O31S, 1553, RS-485…"
+        style="padding:10px 13px;border:1px solid var(--line);font:inherit;font-size:14px;min-width:270px">
+      <select id="sort" style="padding:10px;border:1px solid var(--line);font:inherit;font-size:14px">
+        <option value="default">По разделам</option>
+        <option value="art">По обозначению</option>
+        <option value="temp">По температурному диапазону</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Ключевое отличие от текущего сайта.</b> Сейчас в разделе «Системы CPCI Serial» лежат
+    28 позиций одним списком без возможности отбора: процессорные модули, блоки питания и крейты
+    вперемешку. Здесь тот же массив изделий разложен по типам и фильтруется по параметрам.
+    Проверьте на живом примере: откройте «Интерфейсы» → <b>MIL-STD-1553B</b> — сейчас на сайте
+    такой модуль можно найти, только открыв 28 карточек подряд.
+  </div>
+
+  <div class="catalog">
+    <aside class="filters">
+      <div class="fhead">
+        <span>Подбор по параметрам</span>
+        <button class="btn sm ghost" onclick="clearAll()">Сбросить</button>
+      </div>
+      <div class="fbody" id="filters"></div>
+    </aside>
+
+    <div>
+      <div id="chips" class="chips"></div>
+      <div id="list" class="grid g3"></div>
+
+      <div class="note" style="margin-top:26px">
+        <b>Для дизайнера.</b> Карточка в списке содержит обозначение, 3–4 ключевых параметра
+        и кнопку сравнения. Параметры в списке разные у разных типов изделий: у процессорного
+        модуля — процессор и ширина, у модуля ввода-вывода — число каналов. Это осознанно:
+        инженер сравнивает изделия по тем параметрам, которые важны для их класса.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/catalog.js?v=3"></script>
+<script>chrome('catalog.html'); initCatalog();</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конфигуратор БКП — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> →
+    <a href="configurator.html">Собрать систему</a> → Компьютер на основе БКП</div>
+
+  <section style="padding-top:8px;padding-bottom:24px">
+    <span class="secnum">Инструмент подбора</span>
+    <h1>Компьютер на основе базового комплекта плат</h1>
+    <p class="lead">Серия ОРМК-Мххх собирается послойно: плата-вычислитель, плата расширения
+      сетевых интерфейсов, плата видеоинтерфейсов и плата ввода-вывода, которая
+      разрабатывается индивидуально. Отмечайте нужные платы — состав интерфейсов
+      пересчитывается справа.</p>
+
+    <div class="note">
+      <b>Что решает этот экран.</b> В брифе описана проблема: «у нас не только серийные изделия,
+      мы можем предложить продукт с опциями на выбор — сейчас это описано просто текстом,
+      не наглядно. Думали, может, как-то графически показать, как одна плата накладывается
+      на другую, но пока не понимаем как это сделать (видео?)». Видео не нужно —
+      достаточно переключаемых слоёв.
+    </div>
+  </section>
+
+  <div class="cfg">
+    <div>
+      <div class="step">
+        <header><span class="no">1</span><h3>Состав компьютера</h3>
+          <span class="hint">отметьте нужные платы</span></header>
+        <div class="sbody" id="opts"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">2</span><h3>Исполнение</h3></header>
+        <div class="sbody" id="exec"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">3</span><h3>Как это выглядит</h3>
+          <span class="hint">слои накладываются друг на друга</span></header>
+        <div class="sbody">
+          <div class="layers" id="layers">
+            <div class="board b1" data-l="1">Плата-вычислитель<br>243,4 × 174,2 × 26,5 мм</div>
+            <div class="board b2" data-l="2">Плата расширения<br>сетевых интерфейсов</div>
+            <div class="board b3" data-l="3">Плата видеоинтерфейсов<br>носитель MXM</div>
+            <div class="board b4" data-l="4">Плата I/O — под заказ</div>
+          </div>
+          <div class="note" style="margin-bottom:0">
+            <b>Для дизайнера.</b> Здесь схематичные прямоугольники — в дизайне нужна
+            изометрия реальных плат: основание, над ним второй этаж, сверху видеоплата.
+            Достаточно наложения PNG или SVG-слоёв с прозрачностью, никакого 3D и видео.
+            Исходные фото плат есть у ОСАТЕК.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" id="sum"></aside>
+  </div>
+</div>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>
+chrome('configurator.html');
+
+/* Состав БКП — из каталога продукции ОСАТЕК, с. 61–62 */
+const PARTS = [
+  { id: 'cpu', name: 'Плата-вычислитель', req: true,
+    desc: 'Процессор и оперативная память на выбор заказчика',
+    ifaces: ['4× Ethernet', '2× DVI/HDMI', '1× USB 3.0', '4× USB 2.0', '7× RS-485 opto',
+             '4× RS-232 opto', '12× DI 24 В opto', '10× DO 24 В opto', '2× mPCIe'] },
+  { id: 'net', name: 'Плата расширения сетевых интерфейсов',
+    desc: 'Второй этаж: четыре независимых канала', ifaces: ['4× 1Gb Ethernet'] },
+  { id: 'vid', name: 'Плата видеоинтерфейсов (носитель MXM)',
+    desc: 'Подключается через PCIe x8, CUDA-вычислитель', ifaces: ['MXM 3.0/3.1', 'PCIe x8'] },
+  { id: 'io', name: 'Плата I/O — разработка под заказ',
+    desc: 'Заказчик выбирает, какие интерфейсы вывести на фронтальную панель', ifaces: [] },
+];
+const sel = { cpu: true, net: true, vid: false, io: true, power: '19-36', mount: '1U' };
+
+function render() {
+  document.querySelector('#opts').innerHTML = PARTS.map(p => `
+    <label class="opt${sel[p.id] ? ' sel' : ''}">
+      <input type="checkbox" ${sel[p.id] ? 'checked' : ''} ${p.req ? 'disabled' : ''}
+        onchange="sel['${p.id}']=this.checked;render()">
+      <span style="flex:1">
+        <span class="oname">${p.name}${p.req ? ' · обязательна' : ''}</span>
+        <span class="odesc">${p.desc}</span>
+      </span>
+    </label>`).join('');
+
+  document.querySelector('#exec').innerHTML = `
+    <div style="margin-bottom:12px">
+      <div class="muted" style="margin-bottom:6px">Питание</div>
+      ${[['19-36', '19…36 В DC'], ['220', '220 В AC (по запросу)']].map(([v, t]) =>
+        `<button class="btn sm ${sel.power === v ? '' : 'ghost'}" style="margin-right:6px"
+          onclick="sel.power='${v}';render()">${t}</button>`).join('')}
+    </div>
+    <div>
+      <div class="muted" style="margin-bottom:6px">Конструктив</div>
+      ${[['1U', '1U в 19" стойку'], ['box', 'Отдельный корпус']].map(([v, t]) =>
+        `<button class="btn sm ${sel.mount === v ? '' : 'ghost'}" style="margin-right:6px"
+          onclick="sel.mount='${v}';render()">${t}</button>`).join('')}
+    </div>`;
+
+  PARTS.forEach((p, i) => {
+    const el = document.querySelector(`.board[data-l="${i + 1}"]`);
+    if (el) el.classList.toggle('hide', !sel[p.id]);
+  });
+
+  const list = PARTS.filter(p => sel[p.id]);
+  const ifaces = list.flatMap(p => p.ifaces);
+  const tRange = sel.vid ? '0…+50 °C' : '−40…+70 °C';
+
+  document.querySelector('#sum').innerHTML = `
+    <header>Ваша конфигурация</header>
+    <div class="sb">
+      <div class="sum-line"><span>Плат в составе</span><b>${list.length}</b></div>
+      <div class="sum-line"><span>Питание</span>
+        <b>${sel.power === '220' ? '220 В AC' : '19…36 В DC'}</b></div>
+      <div class="sum-line"><span>Конструктив</span>
+        <b>${sel.mount === '1U' ? '1U, 19"' : 'корпус'}</b></div>
+      <div class="sum-line"><span>Температура</span><b>${tRange}</b></div>
+
+      <div class="muted" style="margin:12px 0 6px">Итоговые интерфейсы</div>
+      <div class="tags">${ifaces.map(i => `<span class="tag">${i}</span>`).join('')}</div>
+
+      ${sel.vid ? `<div class="alert">С видеоплатой на базе MXM диапазон рабочих температур
+        сужается: он зависит от выбранного процессора и типа MXM-карты.</div>` : ''}
+      ${sel.io ? `<div class="okline">Плата I/O разрабатывается под ваш набор разъёмов —
+        уточним состав при обсуждении.</div>` : ''}
+
+      <a class="btn" style="width:100%;margin-top:10px" href="request.html?bkp=1">
+        Обсудить конфигурацию</a>
+      <p class="muted" style="margin:10px 0 0;font-size:12px">
+        Габариты и тип монтажа зависят от выбранного состава.</p>
+    </div>`;
+}
+render();
+</script>
+</body>
+</html>

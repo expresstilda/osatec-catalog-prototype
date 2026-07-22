@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О компании — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> → Компания</div>
+
+<section style="padding-top:8px">
+  <span class="secnum">01 · О компании</span>
+  <h1>Российский разработчик и производитель</h1>
+  <p class="lead">ООО «ОСАТЕК» — разработчик, производитель и поставщик аппаратно-технических
+    и программных средств для систем управления и промышленной автоматизации.
+    В бизнесе с 1992 года, текущее юридическое лицо — с 1995-го.</p>
+  <div class="grid g4" style="gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0">
+    <div style="background:#fff;padding:16px"><div style="font-size:25px;font-weight:800">1992</div>
+      <div class="muted">год основания</div></div>
+    <div style="background:#fff;padding:16px"><div style="font-size:25px;font-weight:800">Своё</div>
+      <div class="muted">КБ и производство полного цикла</div></div>
+    <div style="background:#fff;padding:16px"><div style="font-size:25px;font-weight:800">ГИСП</div>
+      <div class="muted">реестр Минпромторга</div></div>
+    <div style="background:#fff;padding:16px"><div style="font-size:25px;font-weight:800">РМРС</div>
+      <div class="muted">одобрение морского регистра</div></div>
+  </div>
+</section>
+
+<section>
+  <span class="secnum">02 · Производство</span>
+  <div class="phero">
+    <div>
+      <h2>Производство в Черноголовке</h2>
+      <p class="lead">Полный цикл: от разработки печатной платы до сборки и испытаний готового
+        изделия. На продукцию по требованию заказчика наносится влагозащитное покрытие,
+        доступно кондуктивное исполнение для жёстких условий эксплуатации.</p>
+      <p class="muted">Заказчики могут приехать на производство и протестировать оборудование
+        до закупки.</p>
+    </div>
+    <div><div id="PH1"></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="secnum">03 · Применение</span>
+  <h2>Где работает наша продукция</h2>
+  <div class="grid g4">
+    <div style="border:1px solid var(--line);padding:18px"><h3>Морские системы</h3>
+      <p class="muted">Управляющие системы судов</p></div>
+    <div style="border:1px solid var(--line);padding:18px"><h3>Тренажёры</h3>
+      <p class="muted">Тренажёрные комплексы</p></div>
+    <div style="border:1px solid var(--line);padding:18px"><h3>Нефтегаз</h3>
+      <p class="muted">Системы промышленной автоматизации</p></div>
+    <div style="border:1px solid var(--line);padding:18px"><h3>Энергетика</h3>
+      <p class="muted">АСУ ТП энергообъектов</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="secnum">04 · Сертификаты</span>
+  <h2>Сертификаты и лицензии</h2>
+  <div class="grid g4"><div id="PH4"></div></div>
+  <div class="note">
+    <b>Нужно от ОСАТЕК.</b> Сканы сертификатов и точный перечень изделий, входящих
+    в реестр Минпромторга.
+  </div>
+</section>
+</div>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>chrome('about.html');
+document.querySelector("#PH1").innerHTML = ph('Фото цеха или сборочного участка в Черноголовке — реальное производство, а не сток', 260);
+document.querySelector("#PH4").innerHTML = [1,2,3,4].map(i=>ph('Скан сертификата '+i,150)).join('');</script>
+</body>
+</html>

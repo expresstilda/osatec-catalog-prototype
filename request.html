@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запрос — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> → Запрос</div>
+
+<section style="padding-top:8px">
+  <span class="secnum">Форма обратной связи</span>
+  <h1>Оставьте запрос</h1>
+  <p class="lead">Состав полей — по брифу. Тип обращения выбирается сразу: это позволяет
+    направить запрос нужному специалисту, а не разбирать вручную.</p>
+
+  <div class="phero" style="margin-top:22px">
+    <div style="border:1px solid var(--line);padding:22px">
+      <h3>Тип обращения</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px" id="rtype">
+        <button class="btn sm" onclick="pick(this)">Приобретение продукции</button>
+        <button class="btn sm ghost" onclick="pick(this)">Вопрос по продукции</button>
+        <button class="btn sm ghost" onclick="pick(this)">Ремонт и техподдержка</button>
+        <button class="btn sm ghost" onclick="pick(this)">Тест оборудования</button>
+      </div>
+      <div class="grid g2">
+        <label>Имя<input placeholder="Иван"></label>
+        <label>Фамилия<input placeholder="Петров"></label>
+        <label>Компания<input placeholder="ООО «Проект»"></label>
+        <label>Телефон или e-mail<input placeholder="+7 ... / mail@company.ru"></label>
+      </div>
+      <label style="display:block;margin-top:12px">Какая продукция интересует
+        <input id="art" placeholder="Обозначение изделия или описание задачи"></label>
+      <label style="display:block;margin-top:12px">Сообщение
+        <textarea rows="4" placeholder="Опишите требования: стандарт, интерфейсы, условия эксплуатации"></textarea></label>
+      <button class="btn" style="margin-top:16px"
+        onclick="alert('Прототип: форма не отправляется')">Отправить запрос</button>
+      <p class="muted" style="margin-top:10px">Ответим в течение рабочего дня.</p>
+    </div>
+    <div>
+      <div class="note" style="margin-top:0">
+        <b>Для дизайнера.</b> Поля формы заданы брифом: имя, фамилия, компания,
+        телефон или e-mail, интересующая продукция, сообщение. Тип обращения — переключателем
+        сверху, он же определяет, кому уходит письмо.
+      </div>
+      <div class="note">
+        <b>Что это даёт.</b> Сейчас все обращения приходят одним потоком. Типизация
+        разделяет продажи, техподдержку и ремонт — и позволяет считать, какой запрос
+        откуда пришёл.
+      </div>
+      <div id="PHREQ"></div>
+    </div>
+  </div>
+</section>
+</div>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>chrome('index.html');
+const a=new URLSearchParams(location.search).get('art');
+if(a){document.querySelector('#art').value=a;}
+if(new URLSearchParams(location.search).get('cfg')){
+  document.querySelector('#art').value='Конфигурация из конфигуратора системы CPCI Serial';}
+function pick(b){[...document.querySelectorAll('#rtype button')]
+  .forEach(x=>x.className='btn sm ghost');b.className='btn sm';}
+document.querySelector("#PHREQ").innerHTML = ph('Фото отдела продаж или контактного лица — повышает доверие к форме', 190);</script>
+</body>
+</html>

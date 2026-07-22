@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Собрать систему CompactPCI Serial — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> → Собрать систему</div>
+
+  <section style="padding-top:8px;padding-bottom:26px">
+    <span class="secnum">Инструмент подбора</span>
+    <h1>Соберите систему CompactPCI Serial</h1>
+    <p class="lead">Выберите процессорный модуль — дальше конфигуратор сам посчитает занятые
+      слотоместа, суммарное потребление и подберёт блок питания. На выходе — спецификация,
+      с которой можно сразу запросить коммерческое предложение.</p>
+
+    <div class="note">
+      <b>Зачем это нужно.</b> В брифе ОСАТЕК просил: «возможность собрать систему — при выборе
+      процессорного модуля предлагаются периферийные модули, блок питания, крейт». Ни у одного
+      из семи конкурентов такого инструмента нет. Для отдела продаж это означает, что вместо
+      письма «пришлите каталог» приходит готовый состав системы.
+    </div>
+  </section>
+
+  <div class="cfg">
+    <div>
+      <div class="step">
+        <header><span class="no">1</span><h3>Процессорный модуль</h3>
+          <span class="hint">обязателен в системном крейте</span></header>
+        <div class="sbody" id="step1"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">2</span><h3>Периферийные модули</h3>
+          <span class="hint">до 8 слотомест</span></header>
+        <div class="sbody" id="step2"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">3</span><h3>Блок питания</h3>
+          <span class="hint">подбирается по нагрузке</span></header>
+        <div class="sbody" id="step3"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">4</span><h3>Крейт и объединительная плата</h3>
+          <span class="hint">по числу занятых слотов</span></header>
+        <div class="sbody">
+          <div id="crate"></div>
+          <div class="note" style="margin-bottom:0">
+            <b>Для дизайнера.</b> Схему крейта показываем горизонтальной раскладкой слотов:
+            системный слот выделен, ширина ячейки пропорциональна ширине модуля (4HP = 1 слот,
+            8HP = 2, 12HP = 3). Здесь это условная разметка — в дизайне нужна аккуратная
+            графика с подписями и, возможно, миниатюрами фронтальных панелей.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" id="summary"></aside>
+  </div>
+
+  <section>
+    <span class="secnum">Как считает конфигуратор</span>
+    <h2>Правила, заложенные в расчёт</h2>
+    <p class="lead" style="font-size:15px">Все правила выведены из документации ОСАТЕК —
+      общего каталога продукции и карточек изделий. Полный список из 29 правил с указанием
+      источника передан отдельным документом на проверку инженерам.</p>
+    <div class="grid g3">
+      <div style="border:1px solid var(--line);padding:16px">
+        <h3>Слоты</h3>
+        <p class="muted" style="margin:0">Модуль 4HP занимает одно слотоместо, 8HP — два,
+          12HP — три. Один системный слот, периферийных — до восьми.</p></div>
+      <div style="border:1px solid var(--line);padding:16px">
+        <h3>Питание</h3>
+        <p class="muted" style="margin:0">Суммарный ток × 12 В, запас 20 %. Допустимая нагрузка
+          объединительной платы — 5 А на слот.</p></div>
+      <div style="border:1px solid var(--line);padding:16px">
+        <h3>Температура</h3>
+        <p class="muted" style="margin:0">Диапазон системы — пересечение диапазонов всех модулей.
+          Самый узкий определяет систему, конфигуратор подсказывает, какой именно модуль
+          ограничивает.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="secnum">Второй конфигуратор</span>
+    <div class="shead">
+      <div>
+        <h2>Компьютер на основе базового комплекта плат</h2>
+        <p class="lead" style="font-size:15px;margin:0">Отдельный инструмент для серии
+          ОРМК-Мххх: платы расширения выбираются слоями.</p>
+      </div>
+      <a class="btn ghost" href="bkp.html">Открыть конфигуратор БКП →</a>
+    </div>
+  </section>
+</div>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/configurator.js?v=3"></script>
+<script>chrome('configurator.html'); initConfigurator();</script>
+</body>
+</html>
