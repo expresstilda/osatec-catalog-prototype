@@ -4,9 +4,10 @@ const NAV = [
   ['catalog.html', 'Каталог'],
   ['configurator.html', 'Собрать систему'],
   ['import.html', 'Замена импорта'],
-  ['solutions.html', 'Готовые решения'],
+  ['solutions.html', 'Решения'],
   ['services.html', 'Услуги'],
   ['about.html', 'Компания'],
+  ['news.html', 'Пресс-центр'],
   ['contacts.html', 'Контакты'],
 ];
 
@@ -51,10 +52,19 @@ function chrome(active) {
       <a href="import.html">Замена импорта</a>
       <a href="compare.html">Сравнение изделий</a>
     </div>
+    <div><h4>Компания</h4>
+      <a href="about.html">О компании</a>
+      <a href="about.html#production">Производство</a>
+      <a href="about.html#tech">Технологии и системы</a>
+      <a href="about.html#certs">Сертификаты и лицензии</a>
+      <a href="career.html">Карьера</a>
+      <a href="news.html">Пресс-центр</a>
+    </div>
     <div><h4>Контакты</h4>
       <a href="tel:+74954655047">+7 (495) 465-50-47</a>
       <a href="mailto:info@osatec.ru">info@osatec.ru</a>
-      <a href="contacts.html">Москва · Черноголовка</a>
+      <a href="contacts.html#moscow">Москва, 15-я Парковая, 10</a>
+      <a href="contacts.html#production">Черноголовка, производство</a>
     </div>
   </div>
   <div class="fbot">

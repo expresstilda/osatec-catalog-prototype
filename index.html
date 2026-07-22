@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОСАТЕК — встраиваемые системы для промышленной автоматизации (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <div class="wrap" id="root"></div>
 
-<script src="assets/data.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
 <script>
 chrome('index.html');
 
@@ -168,24 +168,46 @@ document.querySelector('#root').innerHTML = `
 </section>
 
 <section>
-  <span class="secnum">06 · Новинки и новости</span>
+  <span class="secnum">06 · Новинки продукции</span>
   <div class="shead">
-    <h2>Новинки продукции</h2>
-    <a class="btn ghost sm" href="catalog.html">Все новинки →</a>
+    <div><h2>Новинки</h2>
+      <p class="lead" style="font-size:15px;margin:0">Изделия, о которых сообщали
+        в пресс-центре за последний год.</p></div>
+    <a class="btn ghost sm" href="news.html">Все новости →</a>
   </div>
   <div class="grid g4">
-    ${PRODUCTS.filter(p => ['O31S.M', 'OM520', 'OM527', 'OM517'].includes(p.art))
+    ${PRODUCTS.filter(p => ['O31CB', 'O31S.L', 'OXMC127', 'O31S.Q'].includes(p.art))
       .map(cardHTML).join('')}
-  </div>
-  <div class="note">
-    <b>Что меняем.</b> В брифе отмечено: «не видны новинки продукции и новости».
-    Блок новинок выносится на главную; какие изделия сюда попадают — отмечается
-    в админке галочкой «новинка».
   </div>
 </section>
 
 <section>
-  <span class="secnum">07 · Обратная связь</span>
+  <span class="secnum">07 · Пресс-центр</span>
+  <div class="shead">
+    <h2>Новости и мероприятия</h2>
+    <a class="btn ghost sm" href="news.html">Весь пресс-центр →</a>
+  </div>
+  <div class="grid g3">
+    ${[['Новости', '27 мая 2026', 'O31CB New — новый процессорный модуль CompactPCI 3U'],
+       ['Новости', '30 октября 2024',
+        'Контроллер ЧГП-РТ подтвердил соответствие требованиям Морского регистра судоходства'],
+       ['Мероприятия', '10 октября 2025', 'Итоги выставки «НЕВА 2025»']]
+      .map(([c, d, t]) => `
+      <a class="card" href="news.html" style="padding:18px">
+        <div class="muted" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">
+          ${c} · ${d}</div>
+        <b style="display:block;margin-top:8px;font-size:15.5px;line-height:1.4">${t}</b>
+      </a>`).join('')}
+  </div>
+  <div class="note">
+    <b>Что меняем.</b> В брифе отмечено: «не видны новинки продукции и новости».
+    Новинки и пресс-центр вынесены на главную, а новость о новом изделии ведёт
+    прямо в его карточку в каталоге.
+  </div>
+</section>
+
+<section>
+  <span class="secnum">08 · Обратная связь</span>
   <div class="phero">
     <div>
       <h2>Не нашли нужное изделие?</h2>

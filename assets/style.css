@@ -214,7 +214,7 @@ table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:none}
 
 /* ---------- подвал ---------- */
 footer.site{border-top:1px solid var(--line);margin-top:56px;padding:34px 0;font-size:13.5px;color:var(--ink-3)}
-footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+footer.site .fgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1.05fr;gap:22px}
 footer.site h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-4);margin:0 0 11px}
 footer.site a{text-decoration:none;display:block;padding:3px 0}
 footer.site a:hover{text-decoration:underline}
