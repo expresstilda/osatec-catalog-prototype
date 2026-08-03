@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>О компании — ОСАТЕК (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -147,16 +147,18 @@
       <div id="ph-c2" style="margin-top:12px"></div>
     </div>
     <div style="border:1px solid var(--line);padding:18px">
-      <h3>Реестр Минпромторга</h3>
-      <p class="muted" style="margin:0">Присутствие в реестре ГИСП — условие допуска
-        к государственным закупкам</p>
+      <h3>Реестр российской промышленной продукции</h3>
+      <p class="muted" style="margin:0">Изделия ОСАТЕК представлены в государственном
+        каталоге ГИСП</p>
+      <p style="margin:10px 0 0"><a href="https://gisp.gov.ru/company-catalog/company/20052526"
+        target="_blank" rel="noopener">Открыть карточку компании ↗</a></p>
       <div id="ph-c3" style="margin-top:12px"></div>
     </div>
   </div>
   <div class="note">
-    <b>Нужно от ОСАТЕК.</b> Сканы сертификатов для скачивания и перечень изделий, входящих
-    в реестр Минпромторга, — чтобы поставить отметку в карточке каждого изделия и сделать
-    фильтр «только из реестра».
+    <b>Уточнение после презентации.</b> ОСАТЕК не оформлялась в реестре Минпромторга.
+    Отдельный фильтр по реестру не нужен. На рабочем сайте достаточно ссылки на карточку
+    компании в Реестре российской промышленной продукции.
   </div>
 </section>
 
@@ -187,7 +189,7 @@
 </div>
 
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 <script>
 chrome('about.html');
 document.querySelector('#ph-main').innerHTML = ph(`Фото команды или общий план офиса/КБ.
@@ -197,7 +199,7 @@ document.querySelector('#ph-prod').innerHTML = ph(`Фото производст
   Плюс отдельный кадр учебного центра.`, 320);
 document.querySelector('#ph-c1').innerHTML = ph('Скан сертификата', 120);
 document.querySelector('#ph-c2').innerHTML = ph('Скан свидетельства РМРС', 120);
-document.querySelector('#ph-c3').innerHTML = ph('Выписка из реестра ГИСП', 120);
+document.querySelector('#ph-c3').innerHTML = ph('Карточка компании в ГИСП', 120);
 </script>
 </body>
 </html>

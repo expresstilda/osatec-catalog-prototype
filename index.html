@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОСАТЕК — встраиваемые системы для промышленной автоматизации (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="wrap" id="root"></div>
 
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 <script>
 chrome('index.html');
 
@@ -40,7 +40,7 @@ document.querySelector('#root').innerHTML = `
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
         <a class="btn" href="catalog.html">Подобрать изделие по параметрам</a>
-        <a class="btn ghost" href="configurator.html">Собрать систему</a>
+        <a class="btn ghost" href="configurator.html">Конфигураторы</a>
       </div>
 
       <div class="grid g4" style="gap:1px;background:var(--line);border:1px solid var(--line)">
@@ -133,15 +133,15 @@ document.querySelector('#root').innerHTML = `
         показать, что ОСАТЕК поставляет не отдельные платы, а собранные решения.</p></div>
     <a class="btn ghost sm" href="solutions.html">Все решения →</a>
   </div>
-  <div class="grid g3">
-    ${[['Система в крейте, воздушное исполнение',
-        'Съёмные вентпанели, обслуживание без выключения системы'],
-       ['Система в кондуктивном корпусе',
-        'Для летательных аппаратов, подводных аппаратов, ж/д транспорта'],
-       ['Распределённая система из двух крейтов',
-        'ОМ519М подключает до четырёх крейтов расширения']].map(([t, d]) => `
+  <div class="grid g2">
+    ${[['Система CompactPCI Serial в воздушном исполнении',
+        'Съёмные вентпанели, обслуживание без выключения системы',
+        'assets/images/solutions/cpci-air.jpg'],
+       ['Система CompactPCI Serial в кондуктивном исполнении',
+        'Для летательных аппаратов, железнодорожного транспорта и специальных систем',
+        'assets/images/solutions/cpci-conduction.jpg']].map(([t, d, image]) => `
       <a class="card" href="solutions.html">
-        <div class="cimg">${ph(t + ' — фото собранной системы', 150)}</div>
+        <div class="cimg solution-media"><img src="${image}" alt="${t}"></div>
         <div class="cbody"><div class="cart" style="font-size:15.5px">${t}</div>
           <div class="cname">${d}</div>
           <div class="cfoot"><span class="btn sm ghost">Состав системы</span></div>
@@ -156,7 +156,7 @@ document.querySelector('#root').innerHTML = `
     ${[['Разработка по вашему ТЗ', 'Своё КБ и команда конструкторов. Изделие делается под задачу, а не подбирается из готового'],
        ['Малые партии', 'Берёмся за небольшой тираж — там, где крупные производители отказывают'],
        ['Бесплатный тест', 'Предоставляем оборудование на тестирование до закупки'],
-       ['Производство в России', 'Полный цикл в Черноголовке, присутствие в реестре Минпромторга']]
+       ['Производство в России', 'Собственное производство полного цикла в Черноголовке']]
       .map(([t, d]) => `<div style="border-top:2px solid var(--ink);padding-top:14px">
         <h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}
   </div>

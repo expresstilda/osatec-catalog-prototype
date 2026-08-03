@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Карточка изделия — ОСАТЕК (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="wrap" id="root"></div>
 
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 <script>
 chrome('catalog.html');
 
@@ -80,7 +80,6 @@ document.querySelector('#root').innerHTML = `
     <div class="tags" style="margin-bottom:10px">
       <span class="tag k">${esc(p.kind)}</span>
       ${p.ffTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}
-      <span class="tag reg">В реестре Минпромторга</span>
     </div>
     <h1 style="font-size:33px">${esc(p.art)}</h1>
     <p class="lead" style="font-size:15.5px">${esc(p.name)}</p>
@@ -94,7 +93,7 @@ document.querySelector('#root').innerHTML = `
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <a class="btn" href="request.html?art=${encodeURIComponent(p.art)}">Запросить цену и срок</a>
       <button class="btn ghost" onclick="addCompare('${p.id}')">Добавить к сравнению</button>
-      ${isCPCI ? `<a class="btn ghost" href="configurator.html?base=${p.id}">Собрать систему</a>` : ''}
+      ${isCPCI ? `<a class="btn ghost" href="request.html?topic=cpci&base=${p.id}">Обсудить состав системы</a>` : ''}
     </div>
 
     <div class="files">
@@ -131,8 +130,8 @@ document.querySelector('#root').innerHTML = `
   <span class="secnum">02 · Комплектование</span>
   <div class="shead">
     <h2>С этим изделием берут</h2>
-    ${isCPCI ? `<a class="btn ghost sm" href="configurator.html?base=${p.id}">
-      Собрать систему целиком →</a>` : ''}
+    ${isCPCI ? `<a class="btn ghost sm" href="request.html?topic=cpci&base=${p.id}">
+      Обсудить систему целиком →</a>` : ''}
   </div>
   <div class="grid g4">${related().map(cardHTML).join('')}</div>
 </section>

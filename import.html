@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Замена импортного оборудования — ОСАТЕК (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -79,7 +79,7 @@
 </div>
 
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 <script>
 chrome('import.html');
 
@@ -137,7 +137,6 @@ function findImport(q) {
         <div class="kv"><span class="k">Память</span><span class="v">${esc(p.mem || '—')}</span></div>
         <div class="kv"><span class="k">Форм-фактор</span><span class="v">${esc(p.ff)} ${esc(p.hp)}</span></div>
         <div class="kv"><span class="k">Температура</span><span class="v">${esc(tempStr(p))}</span></div>
-        <div class="kv"><span class="k">Реестр Минпромторга</span><span class="v">да</span></div>
         <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
           <a class="btn sm" href="product.html?id=${p.id}">Характеристики</a>
           <a class="btn sm ghost" href="request.html?art=${encodeURIComponent(p.art)}">
@@ -149,7 +148,7 @@ function findImport(q) {
       <b>Что здесь работает на снятие возражений.</b> В брифе указаны три страха заказчиков:
       сомнение в качестве российской продукции, совместимость с уже установленным оборудованием
       и опасение переходить на незнакомый стандарт. Эта страница отвечает на все три:
-      прямое сопоставление параметров, отметка о реестре и предложение бесплатного теста
+      прямое сопоставление параметров, российское производство и предложение бесплатного теста
       до закупки.
     </div>`;
 }

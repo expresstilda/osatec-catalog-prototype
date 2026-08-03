@@ -2,7 +2,7 @@
 
 const NAV = [
   ['catalog.html', 'Каталог'],
-  ['configurator.html', 'Собрать систему'],
+  ['configurator.html', 'Конфигураторы'],
   ['import.html', 'Замена импорта'],
   ['solutions.html', 'Решения'],
   ['services.html', 'Услуги'],
@@ -47,8 +47,8 @@ function chrome(active) {
       <a href="catalog.html?platform=VME">Системы VME и CompactPCI</a>
     </div>
     <div><h4>Инструменты</h4>
-      <a href="configurator.html">Собрать систему</a>
-      <a href="bkp.html">Конфигуратор БКП</a>
+      <a href="configurator.html">Конфигураторы</a>
+      <a href="chgp-configurator.html">Конфигуратор ЧГП-РТ</a>
       <a href="import.html">Замена импорта</a>
       <a href="compare.html">Сравнение изделий</a>
     </div>
@@ -212,21 +212,22 @@ function renderCompare() {
 
 /* готовые решения — примеры построения систем из каталога продукции ОСАТЕК */
 const SOLUTIONS = [
-  { t: 'Система CPCI Serial, воздушное исполнение',
+  { t: 'Система CompactPCI Serial в воздушном исполнении',
     d: 'Крейт со съёмными вентпанелями: обслуживание без выключения системы. Информация о неисправности вентпанели выводится на индикацию источников питания.',
-    parts: ['O31S', 'OM507', 'OM515', 'OM504', 'OM517', 'OMP240S'], t2: '−40…+85 °C' },
-  { t: 'Система CPCI Serial, кондуктивное исполнение',
+    image: 'assets/images/solutions/cpci-air.jpg',
+    parts: ['O31S', 'OMP240S', 'OM504', 'OM507', 'OM515', 'OM517', 'корпус', 'объединительная плата CompactPCI Serial'],
+    uses: ['Авиация', 'Морские управляющие системы', 'Тренажёрные комплексы'] },
+  { t: 'Система CompactPCI Serial в кондуктивном исполнении',
     d: 'Корпус для установки на летательные аппараты, погружаемые аппараты и железнодорожный транспорт. Все модули в кондуктивном исполнении.',
-    parts: ['O31S', 'OM507', 'OM515', 'OMP240S'], t2: '−40…+85 °C' },
-  { t: 'Распределённая система из двух крейтов',
-    d: 'Модуль ОМ519М в системном крейте подключает до четырёх крейтов расширения, в каждом из которых ОМ519S стоит в системном слоте.',
-    parts: ['O31S', 'OM519M', 'OM519S'], t2: '−40…+85 °C' },
+    image: 'assets/images/solutions/cpci-conduction.jpg',
+    parts: ['O31S', 'OMP240S', 'OM507', 'OM515', 'корпус', 'объединительная плата CompactPCI Serial'],
+    uses: ['Железнодорожный транспорт', 'Летательные аппараты', 'Атомная промышленность', 'Системы специального назначения'] },
 ];
 
 function renderSolutions() {
   $('#sol').innerHTML = SOLUTIONS.map(s => `
     <div class="card" style="cursor:default">
-      <div class="cimg">${ph(s.t + ' — фото собранной системы', 150)}</div>
+      <div class="cimg solution-media"><img src="${s.image}" alt="${esc(s.t)}"></div>
       <div class="cbody">
         <div class="cart" style="font-size:16px">${esc(s.t)}</div>
         <div class="cname">${esc(s.d)}</div>
@@ -237,15 +238,16 @@ function renderSolutions() {
                        style="text-decoration:none">${esc(a)}</a>`
                    : `<span class="tag">${esc(a)}</span>`;
         }).join('')}</div>
-        <ul class="spec"><li><span>Температура</span><b>${s.t2}</b></li></ul>
+        <div class="muted" style="margin:8px 0 6px">Применение</div>
+        <div class="tags">${s.uses.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
         <div class="cfoot">
-          <a class="btn sm" href="configurator.html">Изменить состав</a>
-          <a class="btn sm ghost" href="request.html">Запросить</a>
+          <a class="btn sm" href="request.html?topic=cpci">Обсудить состав</a>
+          <a class="btn sm ghost" href="request.html?topic=cpci">Запросить расчёт</a>
         </div>
       </div></div>`).join('');
 
-  $('#branch').innerHTML = ['Морские управляющие системы', 'Тренажёрные комплексы',
-    'Нефтегазовая промышленность', 'Энергетика', 'Транспорт']
+  $('#branch').innerHTML = ['Авиация', 'Морские управляющие системы', 'Тренажёрные комплексы',
+    'Железнодорожный транспорт', 'Атомная промышленность', 'Системы специального назначения']
     .map(b => `<a class="card" href="#" style="padding:16px;text-align:center">
       <b style="font-size:14px">${b}</b></a>`).join('');
 }

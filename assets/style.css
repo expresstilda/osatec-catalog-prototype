@@ -95,6 +95,8 @@ section:first-of-type{border-top:none}
       text-decoration:none;color:inherit}
 .card:hover{border-color:var(--ink)}
 .card .cimg{border-bottom:1px solid var(--line-2);min-height:132px}
+.card .cimg.solution-media{height:220px;background:#f7f7f5;display:grid;place-items:center;overflow:hidden}
+.card .cimg.solution-media img{width:100%;height:100%;object-fit:contain;display:block}
 .card .cbody{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
 .card .cart{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .card .cname{font-size:12.5px;color:var(--ink-4);margin:2px 0 9px;line-height:1.4}
@@ -107,6 +109,18 @@ section:first-of-type{border-top:none}
 .tag{font-size:11px;border:1px solid var(--line);padding:2px 7px;color:var(--ink-3);white-space:nowrap}
 .tag.k{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tag.reg{border-color:var(--ink-3);font-weight:600}
+
+.system-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.system-group{border:1px solid var(--line);padding:16px;background:var(--bg)}
+.system-group h3{margin:0 0 5px;font-size:16px}
+.system-group p{margin:0 0 12px}
+.status{display:inline-block;padding:3px 8px;border:1px solid var(--line);font-size:11px;
+        letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);margin-bottom:10px}
+.status.ok{border-color:#9fc5aa;color:#23613a;background:#f1f8f3}
+.status.wait{border-color:#d6c689;color:#6a5900;background:#fffbea}
+.cfg-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cfg-intro .card{padding:18px}
+.field{width:100%;border:1px solid var(--line);padding:9px 10px;font:inherit;background:#fff;color:var(--ink)}
 
 /* ---------- каталог: фильтры + список ---------- */
 .catalog{display:grid;grid-template-columns:284px 1fr;gap:28px;align-items:start}
@@ -231,6 +245,7 @@ footer.site a:hover{text-decoration:underline}
   .g5{grid-template-columns:repeat(3,1fr)}
   .g4{grid-template-columns:repeat(2,1fr)}
   .phero{grid-template-columns:1fr}
+  .cfg-intro{grid-template-columns:1fr}
   footer.site .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -239,6 +254,7 @@ footer.site a:hover{text-decoration:underline}
   .burger{display:block}
   .hcontact .tel{display:none}
   .g5,.g4,.g3,.g2{grid-template-columns:1fr}
+  .system-groups{grid-template-columns:1fr}
   .wrap{padding:0 15px}
   section{padding:32px 0}
   .protobar .wrap{font-size:11.5px}

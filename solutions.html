@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Готовые решения — ОСАТЕК (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -14,15 +14,69 @@
 <section style="padding-top:8px">
   <span class="secnum">Цель нового сайта по брифу</span>
   <h1>Готовые решения</h1>
-  <p class="lead">Собранные и проверенные системы с полным составом: какие модули входят,
-    в каком крейте, с каким блоком питания. Из любого решения можно перейти в конфигуратор
-    и изменить состав под свою задачу.</p>
+  <p class="lead">Собранные и проверенные системы с понятным составом: какие модули входят,
+    в каком корпусе они установлены и для каких задач применяется решение. Состав системы
+    CompactPCI Serial уточняет инженер ОСАТЕК.</p>
   <div class="note">
     <b>Ключевая задача из брифа:</b> «представить продукцию по-новому: не только отдельные
-    модули, но и готовые системы». Примеры построения систем есть в каталоге продукции
-    ОСАТЕК — они и станут наполнением этого раздела.
+    модули, но и готовые системы». Первые два решения и их состав переданы ОСАТЕК
+    после презентации прототипа.
   </div>
-  <div id="sol" class="grid g3"></div>
+  <div id="sol" class="grid g2"></div>
+</section>
+
+<section id="distributed">
+  <span class="secnum">Как показываем распределённую систему</span>
+  <h2>Состав разбивается по корпусам</h2>
+  <p class="lead">Не объединяем два корпуса в одну фотографию и не смешиваем все модули
+    в общий список. В карточке решения каждый корпус получает своё изображение и свой состав.</p>
+  <div class="system-groups">
+    <div class="system-group">
+      <span class="status wait">Состав уточняется</span>
+      <h3>Системный корпус</h3>
+      <p class="muted">Основной вычислительный корпус распределённой системы.</p>
+      <div class="tags"><span class="tag">O31S</span><span class="tag">ОМ519М</span>
+        <span class="tag">другие модули — после согласования</span></div>
+    </div>
+    <div class="system-group">
+      <span class="status wait">Состав уточняется</span>
+      <h3>Корпус расширения</h3>
+      <p class="muted">Один или несколько дополнительных корпусов; каждый показывается отдельно.</p>
+      <div class="tags"><span class="tag">ОМ519S</span>
+        <span class="tag">периферийные модули — после согласования</span></div>
+    </div>
+  </div>
+  <div class="note"><b>Что нужно от ОСАТЕК.</b> По одному фото каждого корпуса, точный состав
+    по корпусам и 2–3 абзаца: что решает распределённая система, когда она нужна и как связаны
+    модули ОМ519М и ОМ519S.</div>
+</section>
+
+<section id="embedded-computers">
+  <span class="secnum">Как показываем встраиваемые компьютеры</span>
+  <h2>Готовое изделие без раскрытия внутренних плат</h2>
+  <p class="lead">Для компьютера показываем внешний вид и характеристики, значимые заказчику.
+    Внутренние платы и их обозначения на сайте не перечисляются.</p>
+  <div class="grid g3">
+    <div class="card" style="cursor:default">
+      <div class="cimg"><div class="ph" style="min-height:150px">
+        <div class="lab"><div class="ic">▣</div><b>ФОТО · ДЛЯ ДИЗАЙНЕРА:</b><br>
+          Фото готового компьютера — ракурс 3/4</div></div></div>
+      <div class="cbody">
+        <div class="cart" style="font-size:16px">Название компьютера</div>
+        <div class="cname">Краткое описание назначения и ключевого преимущества исполнения.</div>
+        <ul class="spec">
+          <li><span>Исполнение корпуса</span><b>вариант</b></li>
+          <li><span>Процессор</span><b>вариант</b></li>
+          <li><span>Разъёмы и интерфейсы</span><b>кратко</b></li>
+          <li><span>Температурный диапазон</span><b>значение</b></li>
+        </ul>
+        <div class="cfoot"><a class="btn sm" href="request.html?topic=computer">Обсудить исполнение</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Решение по закрытой информации.</b> Состав плат остаётся внутренней
+    информацией ОСАТЕК. Пользователь выбирает требования к готовому компьютеру, а инженер
+    подбирает внутреннюю конфигурацию.</div>
 </section>
 
 <section>
@@ -37,7 +91,7 @@
 </section>
 </div>
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 <script>chrome('solutions.html');renderSolutions();</script>
 </body>
 </html>

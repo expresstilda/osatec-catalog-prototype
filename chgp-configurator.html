@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конфигуратор ЧГП-РТ — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=5">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> →
+    <a href="configurator.html">Конфигураторы</a> → ЧГП‑РТ</div>
+
+  <section style="padding-top:8px;padding-bottom:26px">
+    <span class="secnum">Инструмент подбора</span>
+    <h1>Соберите контроллер ЧГП‑РТ</h1>
+    <p class="lead">Выберите корпус и исполнение составных частей, затем добавьте нужные
+      модули ввода‑вывода. Справа формируется состав для проверки инженером ОСАТЕК.</p>
+    <div class="note"><b>Основа прототипа.</b> Конфигураторы заказа из приложений Б и В,
+      переданные ОСАТЕК после презентации. Официальное обозначение исполнения и совместимость
+      итогового состава подтверждает инженер.</div>
+  </section>
+
+  <div class="cfg">
+    <div>
+      <div class="step">
+        <header><span class="no">1</span><h3>Корпус контроллера FL101</h3>
+          <span class="hint">4, 8 или 13 модулей ввода‑вывода</span></header>
+        <div class="sbody" id="frame-step"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">2</span><h3>Процессорный модуль CL101</h3>
+          <span class="hint">накопитель и плата расширения</span></header>
+        <div class="sbody" id="cpu-step"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">3</span><h3>Питание и сетевой коммутатор</h3>
+          <span class="hint">PL101 / PL102 и SL102</span></header>
+        <div class="sbody" id="power-step"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">4</span><h3>Телекоммуникационные интерфейсы</h3>
+          <span class="hint">опционально</span></header>
+        <div class="sbody" id="telecom-step"></div>
+      </div>
+
+      <div class="step">
+        <header><span class="no">5</span><h3>Модули ввода‑вывода</h3>
+          <span class="hint" id="io-hint"></span></header>
+        <div class="sbody" id="io-step"></div>
+      </div>
+    </div>
+
+    <aside class="summary" id="chgp-summary"></aside>
+  </div>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
+<script src="assets/chgp-configurator.js?v=1"></script>
+<script>chrome('configurator.html');initChgpConfigurator();</script>
+</body>
+</html>
