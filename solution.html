@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовое решение — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=6">
+</head>
+<body>
+<div class="wrap" id="root"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=6"></script>
+<script>
+chrome('solutions.html');
+
+const solutionId = new URLSearchParams(location.search).get('id') || SOLUTIONS[0].id;
+const solution = SOLUTIONS.find(x => x.id === solutionId) || SOLUTIONS[0];
+document.title = `${solution.t} — ОСАТЕК (прототип)`;
+
+const partTags = parts => parts.map(part => `<span class="tag">${esc(part)}</span>`).join('');
+
+document.querySelector('#root').innerHTML = `
+<div class="crumbs"><a href="index.html">Главная</a> →
+  <a href="solutions.html">Готовые решения</a> → ${esc(solution.t)}</div>
+
+<section style="padding-top:8px">
+  <div class="solution-hero">
+    <div class="solution-gallery${solution.gallery.length === 1 ? ' single' : ''}">
+      ${solution.gallery.map((image, index) => `<div class="solution-photo">
+        <img src="${image}" alt="${esc(solution.t)} — изображение ${index + 1}">
+        ${solution.demo ? '<span class="demo-photo-label">Демо-изображение</span>' : ''}
+      </div>`).join('')}
+    </div>
+    <div>
+      ${solution.demo ? '<span class="status wait">Демо-данные</span>' : '<span class="status ok">Данные ОСАТЕК</span>'}
+      <h1>${esc(solution.t)}</h1>
+      <p class="lead">${esc(solution.d)}</p>
+      <div class="muted" style="margin-bottom:7px">Применение</div>
+      <div class="tags">${solution.uses.map(use => `<span class="tag">${esc(use)}</span>`).join('')}</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn" href="request.html?solution=${encodeURIComponent(solution.id)}">Запросить расчёт</a>
+        <a class="btn ghost" href="solutions.html">Все решения</a>
+      </div>
+    </div>
+  </div>
+
+  ${solution.demo ? `<div class="note demo-note"><b>Демонстрационные данные.</b>
+    Фотографии, состав и характеристики временно продублированы из готовых решений.
+    Этот блок показывает будущую структуру страницы и будет полностью заменён после получения
+    материалов ОСАТЕК.</div>` : ''}
+</section>
+
+<section>
+  <span class="secnum">01 · О решении</span>
+  <h2>Назначение и особенности</h2>
+  <div class="prose">${solution.detail.map(text => `<p>${esc(text)}</p>`).join('')}</div>
+</section>
+
+<section>
+  <span class="secnum">02 · Состав</span>
+  <h2>${solution.groups.length > 1 ? 'Состав по корпусам' : 'Состав системы'}</h2>
+  <div class="system-groups${solution.groups.length === 1 ? ' one' : ''}">
+    ${solution.groups.map(group => `<div class="system-group">
+      ${solution.demo ? '<span class="status wait">Демо-состав</span>' : ''}
+      <h3>${esc(group.title)}</h3>
+      <p class="muted">${esc(group.desc)}</p>
+      <div class="tags">${partTags(group.parts)}</div>
+    </div>`).join('')}
+  </div>
+  <p class="muted">Итоговый состав и совместимость компонентов подтверждает инженер ОСАТЕК.</p>
+</section>
+
+<section>
+  <span class="secnum">03 · Характеристики</span>
+  <h2>Основные параметры</h2>
+  <table class="spec">
+    ${solution.specs.map(([key, value]) => `<tr><th>${esc(key)}</th><td>${esc(value)}</td></tr>`).join('')}
+  </table>
+</section>
+
+<section>
+  <div class="phero" style="align-items:center">
+    <div>
+      <span class="secnum">04 · Следующий шаг</span>
+      <h2>Нужно адаптировать систему под вашу задачу?</h2>
+      <p class="lead" style="font-size:15px">Опишите требования к составу, интерфейсам,
+        исполнению и условиям эксплуатации. Инженер проверит конфигурацию.</p>
+    </div>
+    <div><a class="btn" href="request.html?solution=${encodeURIComponent(solution.id)}">Обсудить решение</a></div>
+  </div>
+</section>`;
+</script>
+</body>
+</html>
