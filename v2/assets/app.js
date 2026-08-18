@@ -26,8 +26,10 @@ function chrome(active) {
   <a class="logo" href="index.html"><span class="mark">О</span>ОСАТЕК</a>
   <nav class="nav">${nav}</nav>
   <div class="hcontact">
-    <a class="email" href="mailto:info@osatec.ru">info@osatec.ru</a>
-    <a class="tel" href="tel:+74954655047">+7 (495) 465-50-47</a>
+    <div class="contact-stack">
+      <a class="tel" href="tel:+74954655047">+7 (495) 465-50-47</a>
+      <a class="email" href="mailto:info@osatec.ru">info@osatec.ru</a>
+    </div>
     <a class="btn sm" href="request.html">Оставить запрос</a>
   </div>
   <button class="burger" onclick="document.querySelector('.nav').style.display='flex'">☰</button>
