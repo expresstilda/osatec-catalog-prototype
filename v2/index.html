@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОСАТЕК — встраиваемые системы для промышленной автоматизации (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="wrap" id="root"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>
+chrome('index.html');
+
+const PLATFORMS = [
+  ['CompactPCI Serial', 'Системы CompactPCI Serial',
+   'Процессорные и периферийные модули, блоки питания, крейты и объединительные платы'],
+  ['ПЛК ЧГП-РТ', 'Программируемый контроллер ЧГП-РТ',
+   'Комплектный модульный контроллер с конфигурацией под задачу заказчика'],
+  ['Встраиваемые компьютеры', 'Встраиваемые компьютеры',
+   'PC box, промышленные компьютеры 19", компьютеры на основе БКП'],
+  ['VME / CompactPCI', 'Системы VME и CompactPCI',
+   'Процессорные модули, модули PMC и XMC, носители, аксессуары'],
+];
+const cnt = pl => PUBLIC_PRODUCTS.filter(p => p.platform.includes(pl)).length;
+
+document.querySelector('#root').innerHTML = `
+
+<section style="padding-top:34px">
+  <div class="phero" style="grid-template-columns:1.15fr 1fr;gap:38px;align-items:center">
+    <div>
+      <span class="secnum">01 · Первый экран</span>
+      <h1>Встраиваемые системы<br>для промышленной автоматизации</h1>
+      <p class="lead">Разрабатываем и производим в России с 1992 года. Собственное
+        конструкторское бюро и производство полного цикла в Черноголовке. Серийные изделия
+        и разработка по техническому заданию заказчика — в том числе малыми партиями.</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <a class="btn" href="catalog.html">Подобрать изделие по параметрам</a>
+        <a class="btn ghost" href="configurator.html">Собрать систему</a>
+      </div>
+
+      <div class="grid g4" style="gap:1px;background:var(--line);border:1px solid var(--line)">
+        ${[['30+', 'лет на рынке'], ['75', 'изделий и компонентов'],
+           ['Своё', 'производство'], ['Тест', 'оборудования бесплатно']].map(([v, l]) =>
+          `<div style="background:#fff;padding:14px">
+            <div style="font-size:23px;font-weight:800;letter-spacing:-.02em">${v}</div>
+            <div class="muted">${l}</div></div>`).join('')}
+      </div>
+    </div>
+    <div>
+      ${ph(`Главный визуал: собранная система CompactPCI Serial в крейте — крупно, на светлом
+        фоне. Не баннер-карусель: в брифе отдельно отмечено, что мелькающие баннеры
+        не нравятся. Одно статичное изображение либо короткая петля без резких смен.`, 340)}
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Что меняем.</b> Сейчас на главной — большая статичная картинка, некликабельная
+    и неинформативная; новинки и новости не видны. Здесь первый экран сразу ведёт в каталог,
+    а рядом стоят цифры, отвечающие на вопрос «кто вы такие».
+  </div>
+</section>
+
+<section>
+  <span class="secnum">02 · Быстрый вход</span>
+  <div class="shead">
+    <div><h2>Найдите изделие</h2>
+      <p class="lead" style="font-size:15px;margin:0">Три способа — по обозначению,
+        по параметрам или по задаче.</p></div>
+  </div>
+
+  <div class="grid g3">
+    <div style="border:1px solid var(--ink);padding:20px">
+      <h3>Знаю обозначение</h3>
+      <p class="muted">Введите артикул или его часть — например, O31S или ОМ53.</p>
+      <form onsubmit="location.href='catalog.html?q='+encodeURIComponent(this.q.value);return false">
+        <input name="q" placeholder="O31S.Q, OM515, ЧГП-РТ…"
+          style="width:100%;padding:11px 13px;border:1px solid var(--line);font:inherit;margin-bottom:9px">
+        <button class="btn sm" style="width:100%">Найти</button>
+      </form>
+    </div>
+
+    <div style="border:1px solid var(--line);padding:20px">
+      <h3>Знаю требования</h3>
+      <p class="muted">Подбор по стандарту, форм-фактору, интерфейсам и температуре.</p>
+      <div class="tags" style="margin:12px 0">
+        ${['MIL-STD-1553B', 'CAN', 'Ethernet 10G', 'RS-422/485', 'NVMe M.2'].map(t =>
+          `<a class="tag" href="catalog.html?ifaces=${encodeURIComponent(t)}"
+             style="text-decoration:none">${t}</a>`).join('')}
+      </div>
+      <a class="btn sm ghost" style="width:100%" href="catalog.html">Открыть подбор</a>
+    </div>
+
+    <div style="border:1px solid var(--line);padding:20px">
+      <h3>Меняю импортное изделие</h3>
+      <p class="muted">Подберём российский аналог снятого с поставки модуля.</p>
+      <div class="tags" style="margin:12px 0">
+        <span class="tag">Kontron</span><span class="tag">MEN Mikro</span>
+        <span class="tag">Advantech</span><span class="tag">Fastwel</span>
+      </div>
+      <a class="btn sm ghost" style="width:100%" href="import.html">Подобрать замену</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="secnum">03 · Каталог</span>
+  <div class="shead">
+    <h2>Продукция</h2>
+    <a class="btn ghost sm" href="catalog.html">Весь каталог →</a>
+  </div>
+  <div class="grid g4">
+    ${PLATFORMS.map(([key, title, desc]) => `
+      <a class="card" href="catalog.html?platform=${encodeURIComponent(key)}">
+        <div class="cimg">${ph(`${title} — групповое фото линейки`, 128)}</div>
+        <div class="cbody">
+          <div class="cart" style="font-size:15.5px">${title}</div>
+          <div class="cname">${desc}</div>
+          <div class="cfoot"><span class="muted">${cnt(key)} изделий</span></div>
+        </div></a>`).join('')}
+  </div>
+</section>
+
+<section>
+  <span class="secnum">04 · Готовые системы</span>
+  <div class="shead">
+    <div><h2>Не только модули — готовые системы</h2>
+      <p class="lead" style="font-size:15px;margin:0">Главная цель нового сайта по брифу:
+        показать, что ОСАТЕК поставляет не отдельные платы, а собранные решения.</p></div>
+    <a class="btn ghost sm" href="solutions.html">Все решения →</a>
+  </div>
+  <div class="grid g4">${SOLUTIONS.map(s => solutionCardHTML(s, true)).join('')}</div>
+</section>
+
+<section>
+  <span class="secnum">05 · Почему ОСАТЕК</span>
+  <h2>Что отличает нас от других производителей</h2>
+  <div class="grid g4">
+    ${[['Разработка по вашему ТЗ', 'Своё КБ и команда конструкторов. Изделие делается под задачу, а не подбирается из готового'],
+       ['Малые партии', 'Берёмся за небольшой тираж — там, где крупные производители отказывают'],
+       ['Бесплатный тест', 'Предоставляем оборудование на тестирование до закупки'],
+       ['Производство в России', 'Собственное производство полного цикла в Черноголовке']]
+      .map(([t, d]) => `<div style="border-top:2px solid var(--ink);padding-top:14px">
+        <h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}
+  </div>
+  <div class="note">
+    <b>Обратите внимание.</b> «Бесплатный тест оборудования» и «возможность заказать
+    минимальное количество» указаны в брифе как сильные стороны, но на текущем сайте
+    не заявлены нигде. Это готовые аргументы, которые сейчас не работают.
+  </div>
+</section>
+
+<section>
+  <span class="secnum">06 · Новинки продукции</span>
+  <div class="shead">
+    <div><h2>Новинки</h2>
+      <p class="lead" style="font-size:15px;margin:0">Изделия, о которых сообщали
+        в пресс-центре за последний год.</p></div>
+    <a class="btn ghost sm" href="news.html">Все новости →</a>
+  </div>
+  <div class="grid g4">
+    ${PRODUCTS.filter(p => ['O31CB', 'O31S.L', 'OXMC127', 'O31S.Q'].includes(p.art))
+      .map(cardHTML).join('')}
+  </div>
+</section>
+
+<section>
+  <span class="secnum">07 · Пресс-центр</span>
+  <div class="shead">
+    <h2>Новости и мероприятия</h2>
+    <a class="btn ghost sm" href="news.html">Весь пресс-центр →</a>
+  </div>
+  <div class="grid g3">
+    ${[['Новости', '27 мая 2026', 'O31CB New — новый процессорный модуль CompactPCI 3U'],
+       ['Новости', '30 октября 2024',
+        'Контроллер ЧГП-РТ подтвердил соответствие требованиям Морского регистра судоходства'],
+       ['Мероприятия', '10 октября 2025', 'Итоги выставки «НЕВА 2025»']]
+      .map(([c, d, t]) => `
+      <a class="card" href="news.html" style="padding:18px">
+        <div class="muted" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">
+          ${c} · ${d}</div>
+        <b style="display:block;margin-top:8px;font-size:15.5px;line-height:1.4">${t}</b>
+      </a>`).join('')}
+  </div>
+  <div class="note">
+    <b>Что меняем.</b> В брифе отмечено: «не видны новинки продукции и новости».
+    Новинки и пресс-центр вынесены на главную, а новость о новом изделии ведёт
+    прямо в его карточку в каталоге.
+  </div>
+</section>
+
+<section>
+  <span class="secnum">08 · Обратная связь</span>
+  <div class="phero">
+    <div>
+      <h2>Не нашли нужное изделие?</h2>
+      <p class="lead">Опишите требования — инженер подберёт готовое решение или предложит
+        разработку по вашему техническому заданию.</p>
+      <a class="btn" href="request.html">Описать задачу</a>
+    </div>
+    <div>
+      ${ph(`Блок формы: имя, фамилия, компания, e-mail, интересующая продукция и сообщение.
+        Тип обращения: приобретение продукции / ремонт и техподдержка / другой вопрос.`, 210)}
+    </div>
+  </div>
+</section>
+`;
+updateCompareBadge();
+</script>
+</body>
+</html>

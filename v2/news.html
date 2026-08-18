@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пресс-центр — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+  .tabs{display:flex;gap:8px;margin:20px 0 24px;flex-wrap:wrap}
+  .news{border-top:1px solid var(--line)}
+  .item{display:grid;grid-template-columns:150px 1fr auto;gap:20px;padding:18px 0;
+        border-bottom:1px solid var(--line-2);align-items:start}
+  .item .date{color:var(--ink-4);font-size:13px}
+  .item h3{margin:0 0 5px;font-size:17px}
+  .item .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+  @media(max-width:720px){.item{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> → Пресс-центр</div>
+
+<section style="padding-top:8px">
+  <span class="secnum">Пресс-центр</span>
+  <h1>Новости, мероприятия, жизнь компании</h1>
+  <p class="lead">Новинки продукции, участие в отраслевых выставках и конференциях,
+    события внутри компании.</p>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="news" id="list"></div>
+
+  <div style="margin-top:26px;border:2px solid var(--ink);padding:22px">
+    <div class="phero" style="gap:24px">
+      <div>
+        <h3 style="font-size:20px">Подписка на новости продукции</h3>
+        <p class="muted" style="margin:6px 0 0">Сообщаем о новых изделиях, изменениях
+          в номенклатуре и участии в выставках. Не чаще раза в месяц.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:start">
+        <input placeholder="E-mail"
+          style="flex:1;min-width:190px;padding:11px 13px;border:1px solid var(--line);font:inherit">
+        <button class="btn" onclick="alert('Прототип: форма не отправляется')">Подписаться</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Что меняем.</b> Сейчас новости не видны с главной страницы — это отмечено в брифе
+    как проблема. Новинки продукции вынесены на главную отдельным блоком, а каждая новость
+    о новом изделии ведёт прямо в его карточку в каталоге.
+  </div>
+</section>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>
+chrome('news.html');
+
+/* Реальные материалы пресс-центра osatec.ru */
+const NEWS = [
+  { c: 'Новости', d: '27 мая 2026', t: 'O31CB New — новый процессорный модуль CompactPCI 3U',
+    art: 'O31CB' },
+  { c: 'Новости', d: '20 апреля 2026', t: 'O31S.L New — новый процессорный модуль CompactPCI Serial',
+    art: 'O31S.L' },
+  { c: 'Новости', d: '20 апреля 2026',
+    t: 'ОМ502 — новый модуль подключения к интерфейсу Audio или MIL-STD-1553B в стандарте CompactPCI Serial' },
+  { c: 'Мероприятия', d: '10 октября 2025', t: 'Итоги выставки «НЕВА 2025»' },
+  { c: 'Жизнь компании', d: '24 сентября 2025', t: 'ОСАТЕК — 30 лет!' },
+  { c: 'Мероприятия', d: '15 сентября 2025', t: 'Приглашаем на выставку «НЕВА 2025»' },
+  { c: 'Мероприятия', d: '20 мая 2025',
+    t: 'Приглашаем на конференцию «ПТА — Санкт-Петербург 2025»' },
+  { c: 'Жизнь компании', d: '06 февраля 2025', t: 'Восхождение на гору Килиманджаро' },
+  { c: 'Новости', d: '09 января 2025', t: 'Разработан новый модуль XMC — OXMC127',
+    art: 'OXMC127' },
+  { c: 'Жизнь компании', d: '10 января 2025', t: 'Новый год 2025 в картинг-центре' },
+  { c: 'Новости', d: '27 декабря 2024', t: 'O31S.Q — новый процессорный модуль CompactPCI Serial',
+    art: 'O31S.Q' },
+  { c: 'Мероприятия', d: '11 июня 2024', t: 'Итоги конференции «ПТА — Санкт-Петербург 2024»' },
+  { c: 'Новости', d: '30 октября 2024',
+    t: 'Контроллер ЧГП-РТ подтвердил соответствие требованиям Морского регистра судоходства' },
+  { c: 'Жизнь компании', d: '22 октября 2024', t: 'Корпоратив в стиле рок-вечеринки' },
+  { c: 'Мероприятия', d: '16 мая 2024',
+    t: 'Приглашаем на конференцию «ПТА — Санкт-Петербург 2024»' },
+  { c: 'Жизнь компании', d: '19 марта 2024', t: 'Конкурс детского рисунка ОСАТЕК' },
+  { c: 'Жизнь компании', d: '18 января 2024', t: 'Новогодний корпоратив в кёрлинге' },
+  { c: 'Мероприятия', d: '10 октября 2023', t: 'Итоги конференции «ПТА — Челябинск 2023»' },
+];
+
+const CATS = ['Все материалы', 'Новости', 'Мероприятия', 'Жизнь компании'];
+let cur = 'Все материалы';
+
+function render() {
+  document.querySelector('#tabs').innerHTML = CATS.map(c => {
+    const n = c === 'Все материалы' ? NEWS.length : NEWS.filter(x => x.c === c).length;
+    return `<button class="btn sm ${cur === c ? '' : 'ghost'}"
+      onclick="cur='${c}';render()">${c} <span style="opacity:.6">${n}</span></button>`;
+  }).join('');
+
+  const list = cur === 'Все материалы' ? NEWS : NEWS.filter(x => x.c === cur);
+  document.querySelector('#list').innerHTML = list.map(x => {
+    const p = x.art ? byArt(x.art) : null;
+    return `<div class="item">
+      <div><div class="date">${x.d}</div><div class="cat">${x.c}</div></div>
+      <div>
+        <h3>${esc(x.t)}</h3>
+        ${p ? `<a class="btn sm ghost" href="product.html?id=${p.id}">
+                Открыть ${esc(p.art)} в каталоге</a>` : ''}
+      </div>
+      <a class="btn sm ghost" href="#" onclick="alert('Прототип: страница материала');return false">
+        Читать</a>
+    </div>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

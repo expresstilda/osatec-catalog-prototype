@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение изделий — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> → <a href="catalog.html">Каталог</a> → Сравнение</div>
+
+<section style="padding-top:8px">
+  <span class="secnum">Инструмент выбора</span>
+  <h1>Сравнение изделий</h1>
+  <p class="lead">До четырёх изделий рядом, различающиеся параметры подсвечиваются.
+    Ни один из конкурентов такой возможности не даёт — сегодня инженер сводит характеристики
+    в собственную таблицу вручную.</p>
+  <div id="cmp"></div>
+
+  <div class="note" style="margin-top:24px">
+    <b>Демонстрация.</b> Если список пуст, нажмите кнопку ниже — добавим три процессорных
+    модуля для примера. В рабочей версии изделия попадают сюда из каталога кнопкой
+    «К сравнению».
+  </div>
+  <button class="btn ghost" onclick="demoCompare()">Показать пример сравнения</button>
+</section>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>
+chrome('catalog.html');
+function demoCompare(){
+  const ids = ['O31S.Q','O31S.M','O31S.B'].map(a => byArt(a)).filter(Boolean).map(p => p.id);
+  localStorage.setItem('osatec_cmp', JSON.stringify(ids));
+  renderCompare(); updateCompareBadge();
+}
+renderCompare();
+updateCompareBadge();
+</script>
+</body>
+</html>

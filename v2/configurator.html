@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конфигураторы — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> → Конфигураторы</div>
+
+  <section style="padding-top:8px;padding-bottom:26px">
+    <span class="secnum">Инструменты подбора</span>
+    <h1>Конфигураторы продукции</h1>
+    <p class="lead">Каждая продуктовая линейка получает отдельный конфигуратор со своими
+      правилами. Сайт можно запустить с готовым инструментом для ЧГП‑РТ, а конфигуратор
+      CompactPCI Serial добавить позже — без переделки каталога и остальных страниц.</p>
+    <div class="note"><b>Решение после презентации.</b> Не переносим неподтверждённые правила
+      CompactPCI Serial в публичный инструмент. До согласования внутреннего конфигуратора
+      состав таких систем принимает и проверяет инженер ОСАТЕК.</div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="cfg-intro">
+      <div class="card">
+        <span class="status ok">Доступен в прототипе</span>
+        <h2 style="font-size:21px;margin-bottom:8px">Контроллер ЧГП‑РТ</h2>
+        <p class="muted">Корпус, процессорный модуль, накопитель, плата расширения, питание,
+          коммутатор, телекоммуникационные интерфейсы и модули ввода‑вывода.</p>
+        <div class="cfoot"><a class="btn" href="chgp-configurator.html">Собрать ЧГП‑РТ →</a></div>
+      </div>
+
+      <div class="card">
+        <span class="status wait">Правила уточняются</span>
+        <h2 style="font-size:21px;margin-bottom:8px">CompactPCI Serial</h2>
+        <p class="muted">До получения проверенных правил показываем готовые решения и
+          собираем требования. Итоговый состав формирует инженер.</p>
+        <div class="cfoot"><a class="btn ghost" href="request.html?topic=cpci">Описать систему →</a></div>
+      </div>
+
+      <div class="card">
+        <span class="status">Подбор с инженером</span>
+        <h2 style="font-size:21px;margin-bottom:8px">Встраиваемые компьютеры</h2>
+        <p class="muted">Пользователь задаёт корпус, процессор, интерфейсы и условия эксплуатации.
+          Внутренний состав плат на сайте не раскрывается.</p>
+        <div class="cfoot"><a class="btn ghost" href="request.html?topic=computer">Описать требования →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>chrome('configurator.html');</script>
+</body>
+</html>

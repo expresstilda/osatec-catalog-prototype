@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Замена импортного оборудования — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> → Замена импорта</div>
+
+  <section style="padding-top:8px">
+    <span class="secnum">Точка входа №1 по конверсии</span>
+    <h1>Замена импортного оборудования</h1>
+    <p class="lead">Введите обозначение зарубежного модуля, который нужно заменить, —
+      покажем российский аналог производства ОСАТЕК с сопоставлением характеристик.
+      Если точного аналога нет, предложим разработку по вашему техническому заданию.</p>
+
+    <form onsubmit="findImport(this.q.value);return false"
+          style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0">
+      <input name="q" id="q" placeholder="Например: Kontron CP6002, MEN F75P, Advantech MIC-3328"
+        style="flex:1;min-width:290px;padding:13px 15px;border:1px solid var(--ink);font:inherit;font-size:15px">
+      <button class="btn">Подобрать замену</button>
+    </form>
+
+    <div class="note">
+      <b>Почему этот раздел важнее остальных.</b> Инженер, у которого вышел из строя или снят
+      с поставки импортный модуль, ищет в поиске <b>по обозначению этого модуля</b> — и попадает
+      туда, где ему сразу ответили. Ни один из семи конкурентов таких страниц не делает,
+      хотя импортозамещение декларируют все. Каждая пара «импортное изделие → аналог ОСАТЕК»
+      становится отдельной страницей под конкретный поисковый запрос.
+    </div>
+
+    <div class="note" style="border-left-color:#c00;background:#fff5f5;color:#7a1010">
+      <b>Данные ниже — условный пример структуры, не реальные соответствия.</b>
+      Таблицу соответствий может составить только ОСАТЕК: нужно знать, какие изделия
+      каким импортным реально заменяют в проектах. Запрос отправлен. Здесь показано,
+      как страница будет выглядеть и работать.
+    </div>
+  </section>
+
+  <section>
+    <span class="secnum">01 · Результат подбора</span>
+    <h2>Пример: замена процессорного модуля 3U CompactPCI Serial</h2>
+    <div id="result"></div>
+  </section>
+
+  <section>
+    <span class="secnum">02 · Каталог соответствий</span>
+    <div class="shead">
+      <div><h2>Таблица соответствий</h2>
+        <p class="lead" style="font-size:15px;margin:0">Полный список появится после
+          получения данных от ОСАТЕК. Ожидаемый объём — 15–20 пар на старте,
+          с последующим пополнением.</p></div>
+    </div>
+    <div class="tw" style="overflow-x:auto;border:1px solid var(--line)">
+      <table class="spec" id="tbl"></table>
+    </div>
+  </section>
+
+  <section>
+    <span class="secnum">03 · Если аналога нет</span>
+    <div class="phero">
+      <div>
+        <h2>Точного аналога не нашлось?</h2>
+        <p class="lead">ОСАТЕК разрабатывает изделия по техническому заданию заказчика —
+          в том числе малыми партиями, за которые не берутся крупные производители.
+          Собственное КБ, конструкторы и производство полного цикла.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="request.html">Отправить требования</a>
+          <a class="btn ghost" href="services.html">Об услуге разработки</a>
+        </div>
+      </div>
+      <div>${ph('Фото производства или конструкторского бюро в Черноголовке', 220)}</div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>
+chrome('import.html');
+
+/* ВНИМАНИЕ: демонстрационные пары — структура страницы, а не реальные соответствия.
+   Реальные данные предоставит ОСАТЕК. */
+const DEMO = [
+  { imp: 'Kontron CP6002', vendor: 'Kontron', type: 'Процессорный модуль 6U CompactPCI',
+    art: 'O45C', note: 'близкая замена' },
+  { imp: 'MEN F75P', vendor: 'MEN Mikro / duagon', type: 'Процессорный модуль 3U CPCI Serial',
+    art: 'O31S.M', note: 'близкая замена' },
+  { imp: 'Advantech MIC-3328', vendor: 'Advantech', type: 'Процессорный модуль 3U CompactPCI',
+    art: 'O31C', note: 'близкая замена' },
+  { imp: 'Kontron CP3003-SA', vendor: 'Kontron', type: 'Процессорный модуль 3U CPCI Serial',
+    art: 'O31S.Q', note: 'близкая замена' },
+  { imp: 'MEN G301', vendor: 'MEN Mikro / duagon', type: 'Модуль Gigabit Ethernet',
+    art: 'OM515', note: 'функциональный аналог' },
+];
+
+function row(d) {
+  const p = byArt(d.art);
+  if (!p) return '';
+  return `<tr>
+    <td><b>${esc(d.imp)}</b><div class="muted">${esc(d.vendor)}</div></td>
+    <td>${esc(d.type)}</td>
+    <td><a href="product.html?id=${p.id}"><b>${esc(p.art)}</b></a>
+      <div class="muted">${esc(p.cpu || p.ioText).slice(0, 46)}</div></td>
+    <td>${esc(tempStr(p))}</td>
+    <td><span class="tag">${esc(d.note)}</span></td>
+    <td><a class="btn sm ghost" href="request.html?art=${encodeURIComponent(p.art)}">Запросить</a></td>
+  </tr>`;
+}
+
+document.querySelector('#tbl').innerHTML =
+  `<tr><th>Импортное изделие</th><th>Класс</th><th>Аналог ОСАТЕК</th>
+       <th>Температура</th><th>Тип замены</th><th></th></tr>` +
+  DEMO.map(row).join('');
+
+/* карточка сопоставления — как выглядит результат поиска по обозначению */
+function findImport(q) {
+  const d = DEMO.find(x => x.imp.toLowerCase().includes((q || '').toLowerCase().trim())) || DEMO[1];
+  const p = byArt(d.art);
+  document.querySelector('#result').innerHTML = `
+    <div class="grid g2" style="align-items:start">
+      <div style="border:1px solid var(--line);padding:18px">
+        <div class="muted">Было — снято с поставки</div>
+        <h3 style="font-size:22px;margin:6px 0 4px">${esc(d.imp)}</h3>
+        <div class="muted" style="margin-bottom:14px">${esc(d.vendor)} · ${esc(d.type)}</div>
+        ${ph('Изображение импортного изделия не публикуем — только обозначение', 120)}
+      </div>
+      <div style="border:2px solid var(--ink);padding:18px">
+        <div class="muted">Российский аналог — производство ОСАТЕК</div>
+        <h3 style="font-size:22px;margin:6px 0 4px">${esc(p.art)}</h3>
+        <div class="muted" style="margin-bottom:14px">${esc(p.name)}</div>
+        <div class="kv"><span class="k">Процессор</span><span class="v">${esc(p.cpu || '—')}</span></div>
+        <div class="kv"><span class="k">Память</span><span class="v">${esc(p.mem || '—')}</span></div>
+        <div class="kv"><span class="k">Форм-фактор</span><span class="v">${esc(p.ff)} ${esc(p.hp)}</span></div>
+        <div class="kv"><span class="k">Температура</span><span class="v">${esc(tempStr(p))}</span></div>
+        <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+          <a class="btn sm" href="product.html?id=${p.id}">Характеристики</a>
+          <a class="btn sm ghost" href="request.html?art=${encodeURIComponent(p.art)}">
+            Запросить образец на тест</a>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <b>Что здесь работает на снятие возражений.</b> В брифе указаны три страха заказчиков:
+      сомнение в качестве российской продукции, совместимость с уже установленным оборудованием
+      и опасение переходить на незнакомый стандарт. Эта страница отвечает на все три:
+      прямое сопоставление параметров, российское производство и предложение бесплатного теста
+      до закупки.
+    </div>`;
+}
+findImport('MEN F75P');
+</script>
+</body>
+</html>

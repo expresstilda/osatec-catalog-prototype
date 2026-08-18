@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог продукции — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> → Каталог продукции</div>
+
+  <section style="padding-top:8px;padding-bottom:28px">
+    <span class="secnum">Продуктовые направления</span>
+    <h1 style="font-size:31px;margin-bottom:8px">Каталог продукции</h1>
+    <p class="lead">Сначала выберите направление и познакомьтесь с линейкой. Внутри раздела
+      можно открыть изделия, скачать брошюру, перейти к готовым решениям или собрать систему.</p>
+
+    <div class="grid g4 catalog-sections">
+      <article class="card catalog-section-card">
+        <div class="cimg"><div class="ph">Системы CompactPCI Serial — групповое фото линейки</div></div>
+        <div class="cbody">
+          <div class="cart">Системы CompactPCI Serial</div>
+          <div class="cname">Модули, крейты, блоки питания и готовые вычислительные системы.</div>
+          <a class="brochure-link" href="#" onclick="alert('Прототип: загрузка брошюры CompactPCI Serial');return false">Скачать брошюру · PDF</a>
+          <div class="cfoot">
+            <a class="btn sm" href="catalog.html?platform=CompactPCI%20Serial#products">Изделия</a>
+            <a class="btn sm ghost" href="solutions.html">Решения</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card catalog-section-card">
+        <div class="cimg"><div class="ph">Контроллер ЧГП-РТ — готовое изделие в сборе</div></div>
+        <div class="cbody">
+          <div class="cart">Контроллеры</div>
+          <div class="cname">Комплектные контроллеры: корпус и модули поставляются как единое изделие.</div>
+          <a class="brochure-link" href="#" onclick="alert('Прототип: загрузка брошюры по контроллерам');return false">Скачать брошюру · PDF</a>
+          <div class="cfoot">
+            <a class="btn sm" href="product.html?id=p69">ЧГП-РТ</a>
+            <a class="btn sm ghost" href="chgp-configurator.html">Собрать систему</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card catalog-section-card">
+        <div class="cimg"><div class="ph">Встраиваемые компьютеры — фото нескольких исполнений</div></div>
+        <div class="cbody">
+          <div class="cart">Встраиваемые компьютеры</div>
+          <div class="cname">Готовые промышленные компьютеры в различных корпусах и исполнениях.</div>
+          <a class="brochure-link" href="#" onclick="alert('Прототип: загрузка брошюры по компьютерам');return false">Скачать брошюру · PDF</a>
+          <div class="cfoot">
+            <a class="btn sm" href="catalog.html?platform=Встраиваемые%20компьютеры#products">Изделия</a>
+            <a class="btn sm ghost" href="request.html?topic=computer">Подобрать</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card catalog-section-card">
+        <div class="cimg"><div class="ph">VME и CompactPCI — групповое фото линейки</div></div>
+        <div class="cbody">
+          <div class="cart">VME и CompactPCI</div>
+          <div class="cname">Процессорные модули, носители PMC/XMC и периферийные устройства.</div>
+          <a class="brochure-link" href="#" onclick="alert('Прототип: загрузка брошюры VME и CompactPCI');return false">Скачать брошюру · PDF</a>
+          <div class="cfoot">
+            <a class="btn sm" href="catalog.html?platform=VME%20%2F%20CompactPCI#products">Изделия</a>
+            <a class="btn sm ghost" href="request.html">Оставить запрос</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <b>Новая логика каталога.</b> ЧГП-РТ показан как комплектный контроллер. Его внутренние
+      модули не выводятся отдельными товарами, потому что приобретаются только в составе системы.
+      Для остальных направлений сохраняется точный подбор по техническим параметрам.
+    </div>
+  </section>
+
+  <section id="products" style="padding-top:34px">
+    <div class="shead" style="margin-bottom:18px">
+      <div>
+        <span class="secnum">Изделия</span>
+        <h2 style="margin-bottom:8px">Подбор по параметрам</h2>
+        <p class="lead" style="font-size:15.5px;margin:0">Стандарт, форм-фактор, интерфейсы
+          и температурный диапазон. Найдено <b id="count">—</b> изделий.</p>
+      </div>
+      <div class="catalog-search">
+        <input id="q" placeholder="Артикул или параметр: O31S, 1553, RS-485…">
+        <select id="sort">
+          <option value="default">По разделам</option>
+          <option value="art">По обозначению</option>
+          <option value="temp">По температурному диапазону</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn ghost filter-toggle" id="filterToggle" type="button"
+      aria-expanded="false" onclick="toggleFilters()"><span>Показать фильтры</span></button>
+
+  <div class="catalog">
+    <aside class="filters">
+      <div class="fhead">
+        <span>Подбор по параметрам</span>
+        <button class="btn sm ghost" onclick="clearAll()">Сбросить</button>
+      </div>
+      <div class="fbody" id="filters"></div>
+    </aside>
+
+    <div>
+      <div id="chips" class="chips"></div>
+      <div id="list" class="grid g3"></div>
+
+      <div class="note" style="margin-top:26px">
+        <b>Для дизайнера.</b> Карточка в списке содержит обозначение, 3–4 ключевых параметра
+        и кнопку сравнения. Параметры в списке разные у разных типов изделий: у процессорного
+        модуля — процессор и ширина, у модуля ввода-вывода — число каналов. Это осознанно:
+        инженер сравнивает изделия по тем параметрам, которые важны для их класса.
+      </div>
+    </div>
+  </div>
+  </section>
+</div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script src="assets/catalog.js?v=5"></script>
+<script>chrome('catalog.html'); initCatalog();</script>
+</body>
+</html>

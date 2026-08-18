@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка изделия — ОСАТЕК (прототип)</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="wrap" id="root"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app.js?v=7"></script>
+<script>
+chrome('catalog.html');
+
+const id = new URLSearchParams(location.search).get('id') || 'p1';
+const p = byId(id) || PRODUCTS[0];
+
+/* полная таблица характеристик — в HTML, а не картинкой и не только в PDF:
+   иначе изделие невидимо для поиска и для ИИ-ассистентов */
+const SPEC = [
+  ['Платформа / стандарт', p.platform],
+  ['Тип изделия', p.kind],
+  ['Форм-фактор', p.ff],
+  ['Ширина', p.hp],
+  ['Тип слота', p.slotTags.join(' / ')],
+  ['Процессор', p.cpu],
+  ['Память', p.mem],
+  ['Каналы ввода-вывода', p.ioText],
+  ['Ethernet', p.eth],
+  ['Видео', p.video],
+  ['USB', p.usb],
+  ['Последовательные порты', p.serial],
+  ['Накопители', p.storage],
+  ['Питание', p.powerIn],
+  ['Выходные параметры', p.powerOut],
+  ['Ток потребления +12 В', p.cur !== null ? p.cur + ' А' : ''],
+  ['Гальваническая изоляция', p.iso],
+  ['Рабочая температура', tempStr(p)],
+  ['Исполнение', p.cooling.join(' / ')],
+  ['Влагозащитное покрытие', p.coat ? 'опционально, по запросу' : ''],
+  ['Наработка на отказ (MTBF)', p.mtbf],
+  ['Поддерживаемые ОС', p.os.join(', ')],
+].filter(r => r[1]);
+
+/* «с этим изделием берут» — вход в конфигуратор прямо из карточки */
+function related() {
+  if (p.kind === 'Процессорный модуль' && p.platform === 'CompactPCI Serial') {
+    return PRODUCTS.filter(x => x.platform === 'CompactPCI Serial' &&
+      ['Коммуникационный модуль', 'Блок питания', 'Носитель накопителей'].includes(x.kind)).slice(0, 4);
+  }
+  return PRODUCTS.filter(x => x.id !== p.id && x.platform === p.platform &&
+    x.kind === p.kind).slice(0, 4);
+}
+
+const isCPCI = p.platform === 'CompactPCI Serial';
+const isCHGP = p.art === 'Промышленный контроллер ЧГП-РТ';
+const chgpModules = isCHGP
+  ? PRODUCTS.filter(x => x.platform === 'ПЛК ЧГП-РТ' && x.id !== p.id)
+  : [];
+const chgpGroups = isCHGP
+  ? [...new Set(chgpModules.map(x => x.kind))].map(kind => ({
+      kind, modules: chgpModules.filter(x => x.kind === kind)
+    }))
+  : [];
+const certificates = isCHGP ? [
+  ['Сертификат типа средств измерений', 'PDF'],
+  ['Свидетельство Российского морского регистра судоходства', 'PDF'],
+  ['Лицензии и документы на программное обеспечение', 'PDF']
+] : [];
+const detailText = isCHGP
+  ? 'ЧГП-РТ — комплектный промышленный контроллер. Заказчик выбирает корпус, процессорный модуль, питание, интерфейсы и модули ввода-вывода, но приобретает их как единое готовое изделие. Итоговую конфигурацию проверяет инженер ОСАТЕК.'
+  : `${p.name} применяется в составе систем на платформе ${p.platform}. Конкретное исполнение, набор интерфейсов и условия эксплуатации уточняются по требованиям проекта.`;
+
+document.querySelector('#root').innerHTML = `
+<div class="crumbs">
+  <a href="index.html">Главная</a> →
+  <a href="catalog.html">Каталог</a> →
+  <a href="catalog.html?platform=${encodeURIComponent(p.platform)}">${esc(p.platform)}</a> →
+  ${esc(p.art)}
+</div>
+
+<section style="padding-top:8px">
+<div class="phero product-hero">
+  <div class="product-media">
+    ${ph(`${esc(p.art)} — основное фото изделия. Нужны 3–4 ракурса: общий вид,
+      фронтальная панель крупно, вид сбоку. Плюс схема фронтальной панели с подписями разъёмов —
+      она есть в брошюрах ОСАТЕК.`, 330)}
+    <div class="grid g4" style="margin-top:10px">
+      ${[1, 2, 3, 4].map(i => ph(`ракурс ${i}`, 68)).join('')}
+    </div>
+  </div>
+
+  <div class="product-info">
+    <div class="tags" style="margin-bottom:10px">
+      <span class="tag k">${esc(p.kind)}</span>
+      ${p.ffTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+    </div>
+    <h1 style="font-size:33px">${esc(p.art)}</h1>
+    <p class="lead" style="font-size:15.5px">${esc(p.name)}</p>
+
+    <nav class="product-anchor-nav" aria-label="Разделы карточки">
+      <a href="#description">Описание</a>
+      <a href="#specs">Характеристики</a>
+      <a href="#documents">Документы</a>
+      ${isCHGP ? '<a href="#composition">Состав</a>' : ''}
+    </nav>
+
+    <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+                padding:12px 0;margin:16px 0">
+      ${SPEC.slice(0, 6).map(([k, v]) =>
+        `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <a class="btn" href="request.html?art=${encodeURIComponent(p.art)}">Запросить цену и срок</a>
+      <button class="btn ghost" onclick="addCompare('${p.id}')">Добавить к сравнению</button>
+      ${isCPCI ? `<a class="btn ghost" href="request.html?topic=cpci&base=${p.id}">Обсудить состав системы</a>` : ''}
+      ${isCHGP ? '<a class="btn ghost" href="chgp-configurator.html">Собрать ЧГП-РТ</a>' : ''}
+    </div>
+
+    <div class="files" id="documents">
+      <a href="#"><b>Скачать datasheet</b> <span class="muted">PDF</span>
+        <span class="sz">≈ 250 КБ</span></a>
+      <a href="#">Брошюра раздела «${esc(p.platform)}» <span class="sz">2,2 МБ</span></a>
+    </div>
+    ${certificates.length ? `<div class="conditional-documents">
+      <h3>Сертификаты и лицензии</h3>
+      <div class="files">${certificates.map(([title, type]) => `<a href="#"
+        onclick="alert('Прототип: просмотр документа');return false"><span>${esc(title)}</span>
+        <span class="sz">Открыть · ${type}</span></a>`).join('')}</div>
+    </div>` : ''}
+    <p class="muted" style="margin-top:8px">Документация скачивается без регистрации.</p>
+
+    <div class="note">
+      <b>Что меняем против текущего сайта.</b> Сейчас на карточке нет отдельного datasheet:
+      подставляется общая брошюра раздела на 2,2 МБ — одна и та же на 26 изделий.
+      Здесь у каждого изделия свой документ, а брошюра раздела идёт вторым пунктом.
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="description">
+  <span class="secnum">01 · Описание</span>
+  <h2>Назначение и особенности</h2>
+  <div class="prose"><p>${esc(detailText)}</p></div>
+</section>
+
+${isCHGP ? `<section id="composition">
+  <span class="secnum">02 · Комплектное изделие</span>
+  <div class="shead">
+    <div><h2>Состав контроллера ЧГП-РТ</h2>
+      <p class="lead" style="font-size:15px;margin:0">Модули перечислены как компоненты
+        контроллера и не являются отдельными товарами каталога.</p></div>
+    <a class="btn ghost" href="chgp-configurator.html">Открыть конфигуратор</a>
+  </div>
+  <div class="grid g3">${chgpGroups.map(group => `<div class="system-group">
+    <h3>${esc(group.kind)}</h3>
+    <div class="tags">${group.modules.map(x => `<span class="tag">${esc(x.art)}</span>`).join('')}</div>
+  </div>`).join('')}</div>
+</section>
+
+<section>
+  <span class="secnum">03 · Программное обеспечение</span>
+  <h2>ПО и среды разработки</h2>
+  <div class="grid g3">
+    <div class="system-group"><h3>Открытая архитектура</h3><p class="muted">Astra Linux, Linux и MS Windows.</p></div>
+    <div class="system-group"><h3>CODESYS 3.5</h3><p class="muted">Программирование по МЭК 61131-3 и встроенная визуализация.</p></div>
+    <div class="system-group"><h3>MasterSCADA 4D</h3><p class="muted">Кросс-платформенная SCADA для проектов АСУ ТП.</p></div>
+  </div>
+</section>` : ''}
+
+<section id="specs">
+  <span class="secnum">${isCHGP ? '04' : '02'} · Технические характеристики</span>
+  <h2>Полные характеристики</h2>
+  <p class="muted" style="margin:-8px 0 16px">Таблица выводится текстом в коде страницы —
+    это условие того, чтобы изделие находилось поиском и попадало в ответы ИИ-ассистентов.</p>
+  <table class="spec">
+    ${SPEC.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}
+  </table>
+  <p class="muted" style="margin-top:12px">
+    Характеристики могут различаться в зависимости от конфигурации и исполнения изделия.
+    Источник данных: ${esc(p.src)}.</p>
+</section>
+
+${!isCHGP ? `<section>
+  <span class="secnum">03 · Комплектование</span>
+  <div class="shead">
+    <h2>С этим изделием берут</h2>
+    ${isCPCI ? `<a class="btn ghost sm" href="request.html?topic=cpci&base=${p.id}">
+      Обсудить систему целиком →</a>` : ''}
+  </div>
+  <div class="grid g4">${related().map(cardHTML).join('')}</div>
+</section>` : ''}
+
+<section>
+  <span class="secnum">${isCHGP ? '05' : '04'} · Применение</span>
+  <h2>Где применяется</h2>
+  <div class="grid g4">
+    ${['Морские управляющие системы', 'Тренажёрные комплексы', 'Нефтегазовая промышленность',
+       'Энергетика'].map(t =>
+      `<a class="card" href="solutions.html" style="padding:16px">
+        <b>${t}</b>
+        <p class="muted" style="margin:8px 0 0">Примеры реализованных систем</p></a>`).join('')}
+  </div>
+  <div class="note">
+    <b>Нужно от ОСАТЕК.</b> Привязка изделий к отраслям — данных пока нет: в каталоге отрасли
+    названы общим списком, без связи с конкретными изделиями. Уточняется.
+  </div>
+</section>
+
+<section>
+  <span class="secnum">${isCHGP ? '06' : '05'} · Замена импорта</span>
+  <h2>Заменяет импортные изделия</h2>
+  <div class="note">
+    <b>Раздел заполняется после ответа ОСАТЕК.</b> Здесь будет список зарубежных изделий,
+    которые заменяет ${esc(p.art)}, с сопоставлением ключевых параметров. Это самый
+    конверсионный вход на сайт: инженер ищет по обозначению снятого с поставки модуля.
+    Механика показана на странице <a href="import.html">«Замена импорта»</a>.
+  </div>
+</section>
+`;
+updateCompareBadge();
+</script>
+</body>
+</html>
