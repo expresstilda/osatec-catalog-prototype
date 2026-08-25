@@ -7,7 +7,7 @@ const NAV = [
   ['solutions.html', 'Решения'],
   ['services.html', 'Услуги'],
   ['about.html', 'Компания'],
-  ['about.html#certs', 'Документы'],
+  ['about.html#certs', 'Сертификаты'],
   ['news.html', 'Пресс-центр'],
   ['contacts.html', 'Контакты'],
 ];
@@ -86,9 +86,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c =>
 const byId = id => PRODUCTS.find(p => p.id === id);
 const byArt = a => PRODUCTS.find(p => p.art === a);
 
-/* Модули ЧГП-РТ доступны внутри карточки и конфигуратора, но не продаются отдельно. */
+/* В каталоге показываем готовые контроллеры, но не их внутренние модули. */
 const PUBLIC_PRODUCTS = PRODUCTS.filter(p =>
-  p.platform !== 'ПЛК ЧГП-РТ' || p.art === 'Промышленный контроллер ЧГП-РТ');
+  p.platform !== 'ПЛК ЧГП-РТ' || p.kind === 'Контроллер (система)');
 
 /* температурный диапазон строкой */
 function tempStr(p) {

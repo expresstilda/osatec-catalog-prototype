@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Карточка изделия — ОСАТЕК (прототип)</title>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <div class="wrap" id="root"></div>
 
 <script src="assets/data.js?v=4"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
 <script>
 chrome('catalog.html');
 
@@ -73,6 +73,42 @@ const certificates = isCHGP ? [
 const detailText = isCHGP
   ? 'ЧГП-РТ — комплектный промышленный контроллер. Заказчик выбирает корпус, процессорный модуль, питание, интерфейсы и модули ввода-вывода, но приобретает их как единое готовое изделие. Итоговую конфигурацию проверяет инженер ОСАТЕК.'
   : `${p.name} применяется в составе систем на платформе ${p.platform}. Конкретное исполнение, набор интерфейсов и условия эксплуатации уточняются по требованиям проекта.`;
+
+const moduleDescriptions = {
+  'Процессорный модуль': 'Выполняет вычисления и управление контроллером, обеспечивает запуск операционной системы и прикладного программного обеспечения.',
+  'Коммуникационный модуль': 'Добавляет контроллеру коммуникационные интерфейсы для подключения внешнего оборудования и обмена данными.',
+  'Модуль ввода-вывода': 'Используется для приёма или выдачи сигналов в составе системы автоматизации.',
+  'Блок питания': 'Обеспечивает питание контроллера от выбранного источника и подбирается с учётом состава системы.',
+  'Плата расширения': 'Расширяет набор интерфейсов процессорного модуля CL101.',
+  'Шасси / корпус': 'Определяет конструктив контроллера и количество доступных позиций для установки модулей.',
+  'Модуль контроля': 'Контролирует состояние компонентов и служебные параметры системы.',
+  'Коммутатор': 'Обеспечивает сетевое взаимодействие модулей внутри контроллера.'
+};
+
+function moduleSpecs(x) {
+  return [
+    ['Процессор', x.cpu],
+    ['Память', x.mem],
+    ['Интерфейсы / каналы', x.ioText || x.ifaces.join(', ')],
+    ['Питание', x.powerIn || x.powerOut],
+    ['Температура', tempStr(x)],
+    ['Исполнение', x.cooling.join(', ')]
+  ].filter(([, value]) => value).slice(0, 4);
+}
+
+function moduleCardHTML(x) {
+  const specs = moduleSpecs(x);
+  return `<article class="module-card">
+    <div class="module-card-head">
+      <div><b>${esc(x.art)}</b><span>${esc(x.name)}</span></div>
+      <span class="status wait">Демо</span>
+    </div>
+    <p>${esc(moduleDescriptions[x.kind] || x.name)}</p>
+    ${specs.length ? `<div class="module-specs">${specs.map(([key, value]) =>
+      `<div><span>${esc(key)}</span><b>${esc(value)}</b></div>`).join('')}</div>` :
+      '<p class="muted">Характеристики будут добавлены после получения материалов ОСАТЕК.</p>'}
+  </article>`;
+}
 
 document.querySelector('#root').innerHTML = `
 <div class="crumbs">
@@ -154,13 +190,17 @@ ${isCHGP ? `<section id="composition">
   <div class="shead">
     <div><h2>Состав контроллера ЧГП-РТ</h2>
       <p class="lead" style="font-size:15px;margin:0">Модули перечислены как компоненты
-        контроллера и не являются отдельными товарами каталога.</p></div>
+        контроллера и не являются отдельными товарами каталога. Для каждого компонента
+        можно публиковать краткое описание и основные характеристики.</p></div>
     <a class="btn ghost" href="chgp-configurator.html">Открыть конфигуратор</a>
   </div>
-  <div class="grid g3">${chgpGroups.map(group => `<div class="system-group">
-    <h3>${esc(group.kind)}</h3>
-    <div class="tags">${group.modules.map(x => `<span class="tag">${esc(x.art)}</span>`).join('')}</div>
-  </div>`).join('')}</div>
+  <div class="note demo-note"><b>Демо-данные.</b> Описания и характеристики ниже собраны
+    из текущей продуктовой базы, чтобы согласовать формат карточек. ОСАТЕК сможет заменить
+    тексты, характеристики и фотографии модулей в MODX.</div>
+  <div class="module-groups">${chgpGroups.map((group, index) => `<details class="module-group" ${index === 0 ? 'open' : ''}>
+    <summary><span>${esc(group.kind)}</span><small>${group.modules.length} мод.</small></summary>
+    <div class="module-list">${group.modules.map(moduleCardHTML).join('')}</div>
+  </details>`).join('')}</div>
 </section>
 
 <section>

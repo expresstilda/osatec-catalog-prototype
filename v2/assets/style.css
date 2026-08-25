@@ -137,6 +137,28 @@ section:first-of-type{border-top:none}
 .prose{max-width:78ch;font-size:15px;line-height:1.65}
 .prose p{margin:0 0 13px}
 .system-groups.one{grid-template-columns:minmax(0,680px)}
+.module-groups{display:grid;gap:12px;margin-top:18px}
+.module-group{border:1px solid var(--line);background:#fff}
+.module-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+                      padding:15px 17px;cursor:pointer;font-weight:700;list-style:none}
+.module-group>summary::-webkit-details-marker{display:none}
+.module-group>summary::after{content:"+";color:var(--ink-4);font-size:18px;margin-left:6px}
+.module-group[open]>summary::after{content:"–"}
+.module-group>summary small{margin-left:auto;color:var(--ink-4);font-weight:400}
+.module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+             padding:0 16px 16px;border-top:1px solid var(--line-2)}
+.module-card{border:1px solid var(--line-2);padding:15px;margin-top:14px;background:var(--bg)}
+.module-card-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.module-card-head>div{display:grid;gap:3px}
+.module-card-head>div>b{font-size:16px}
+.module-card-head>div>span{font-size:13px;color:var(--ink-3)}
+.module-card-head .status{margin:0}
+.module-card>p{font-size:13.5px;line-height:1.5;margin:12px 0}
+.module-specs{border-top:1px solid var(--line-2)}
+.module-specs>div{display:grid;grid-template-columns:minmax(100px,.8fr) 1.2fr;gap:10px;
+                  padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12.5px}
+.module-specs span{color:var(--ink-4)}
+.module-specs b{font-weight:600}
 
 /* ---------- каталог: фильтры + список ---------- */
 .catalog-sections{margin-top:24px}
@@ -311,6 +333,7 @@ footer.site a:hover{text-decoration:underline}
   .product-media .grid .ph .ic{display:none}
   .product-anchor-nav{position:sticky;top:var(--h);background:#fff;padding:8px 0;z-index:20;
                       border-bottom:1px solid var(--line)}
+  .module-list{grid-template-columns:1fr}
 }
 @media (max-width:420px){
   .hcontact{display:none}
